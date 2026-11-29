@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t">
+  <title id="t">Ilustrasi kemasan sachet produk herbal</title>
+  <rect x="45" y="25" width="110" height="150" rx="10" fill="#ffffff" stroke="#82401a" stroke-width="4"/>
+  <path d="M45 40h110M45 160h110" stroke="#82401a" stroke-width="3" stroke-dasharray="6 5"/>
+  <circle cx="100" cy="95" r="32" fill="#76ba1b"/>
+  <path d="M85 100c5-20 25-25 32-15-12 2-22 8-32 15z" fill="#ffffff"/>
+  <rect x="65" y="135" width="70" height="10" rx="5" fill="#e7d420"/>
+</svg>
