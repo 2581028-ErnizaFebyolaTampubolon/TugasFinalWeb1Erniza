@@ -1,80 +1,854 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sido Muncul – Beranda</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <meta name="description" content="Rekreasi halaman beranda sidomuncul.co.id dengan HTML dan Tailwind CSS (Final Project Web 1).">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class="bg-white antialiased">
-          <!-- ================= HEADER ================= -->
+<body class="bg-white font-['Montserrat',sans-serif] text-[#1c1b19] antialiased">
+
+  <!-- Link lewati navigasi untuk pengguna keyboard -->
+  <a href="#konten" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-[#e7d420] focus:px-4 focus:py-2 focus:font-semibold focus:text-[#4f240f]">Lewati ke konten utama</a>
+
+  <!-- ================= HEADER ================= -->
   <header class="sticky top-0 z-50 bg-white shadow-[1px_2px_5px_2px_#cacaca]">
-    <div class="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-4">
-      <a href="#home" class="shrink-0 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">
-        <img src="images/logo-sidomuncul-75-sm.png" alt="logo" class="h-12 w-auto min-[1200px]:h-[50px]">
+    <div class="mx-auto flex h-20 max-w-[1170px] items-center justify-between gap-4 px-4">
+      <a href="#beranda" class="shrink-0 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">
+        <img src="images/logo-sidomuncul-75-sm.png" alt="Logo 75 Tahun Sido Muncul – kembali ke beranda" class="h-12 w-auto min-[1200px]:h-[50px]">
       </a>
-      
-      <nav id="menu-utama" aria-label="Navigasi utama" class="flex flex-1 flex-wrap items-center justify-end gap-4">
-        <ul class="flex flex-wrap gap-x-1 text-xs font-semibold uppercase">
-          <li><a href="#home" aria-current="page" class="flex items-center gap-1 rounded px-2 py-3 min-[1200px]:gap-0.5 text-[#82401a] hover:text-[#4f240f] focus-visible:outline-2 focus-visible:outline-[#82401a] min-[1200px]:px-1.5 min-[1200px]:py-2">Beranda</a></li>
-          <li class="group min-[1200px]:flex min-[1200px]:h-20 min-[1200px]:items-center"><a href="#tentang" class="flex items-center gap-1 rounded px-2 py-3 min-[1200px]:gap-0.5 hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] min-[1200px]:px-1.5 min-[1200px]:py-2 group-hover:text-[#82401a] group-focus-within:text-[#82401a]">Tentang <svg class="h-2.5 w-2.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></a>
+
+      <!-- Tombol menu (HP & tablet) -->
+      <button id="menu-btn" type="button" aria-controls="menu-utama" aria-expanded="false"
+        class="inline-flex items-center justify-center rounded-md border border-[#ded8d0] p-2 text-[#82401a] hover:bg-[#f6f4f0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#82401a] min-[1200px]:hidden">
+        <span class="sr-only">Buka menu navigasi</span>
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+      </button>
+
+      <nav id="menu-utama" aria-label="Navigasi utama"
+        class="absolute inset-x-0 top-20 hidden max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-[#ded8d0] bg-white shadow-md min-[1200px]:static min-[1200px]:flex min-[1200px]:max-h-none min-[1200px]:flex-1 min-[1200px]:items-center min-[1200px]:justify-between min-[1200px]:overflow-visible min-[1200px]:border-0 min-[1200px]:pl-[36px] min-[1280px]:pl-[56px] min-[1200px]:shadow-none">
+        <ul class="flex flex-col whitespace-nowrap px-4 py-2 text-sm font-semibold uppercase min-[1200px]:flex-row min-[1200px]:items-center min-[1200px]:p-0 min-[1200px]:text-[12px]">
+          <li><a href="#beranda" aria-current="page" class="flex items-center gap-1 rounded px-2 py-3 min-[1200px]:gap-0.5 text-[#82401a] hover:text-[#4f240f] focus-visible:outline-2 focus-visible:outline-[#82401a] min-[1200px]:px-1.5 min-[1200px]:py-2">Beranda</a></li>
+          <li class="group min-[1200px]:flex min-[1200px]:h-20 min-[1200px]:items-center"><a href="#produksi" class="flex items-center gap-1 rounded px-2 py-3 min-[1200px]:gap-0.5 hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] min-[1200px]:px-1.5 min-[1200px]:py-2 group-hover:text-[#82401a] group-focus-within:text-[#82401a]">Tentang <svg class="h-2.5 w-2.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></a>
           <div class="invisible absolute inset-x-0 top-full hidden max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-[#82401a] bg-white text-[#1c1b19] normal-case opacity-0 shadow-[0_6px_6px_-2px_#cacaca] transition-opacity duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 min-[1200px]:block">
-            <div class="mx-auto flex max-w-6xl items-center px-4 py-7">
+            <div class="mx-auto flex max-w-[1170px] items-center px-4 py-7">
               <p class="w-[205px] shrink-0 pr-4 text-[26px] leading-snug font-extrabold">Tentang Kami</p>
               <ul class="border-l border-[#82401a] pl-4 font-normal"><li><a href="#produksi" class="block w-fit rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Sekilas Sido Muncul</a></li><li><a href="#produksi" class="block w-fit rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Sejarah</a></li><li><a href="#produksi" class="block w-fit rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Visi &amp; Misi</a></li><li><details class="group/sub"><summary class="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] [&::-webkit-details-marker]:hidden">Manajemen <svg class="h-3 w-3 transition group-open/sub:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary><ul class="mb-2 ml-1 border-l border-[#ded8d0] pl-4"><li><a href="#produksi" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Laporan Dewan Komisaris</a></li><li><a href="#produksi" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Laporan Direksi</a></li><li><a href="#produksi" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Dewan Komisaris</a></li><li><a href="#produksi" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Direksi</a></li><li><a href="#produksi" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Struktur Organisasi</a></li><li><a href="#produksi" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Struktur Grup</a></li></ul></details></li><li><details class="group/sub"><summary class="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] [&::-webkit-details-marker]:hidden">Entitas Anak <svg class="h-3 w-3 transition group-open/sub:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary><ul class="mb-2 ml-1 border-l border-[#ded8d0] pl-4"><li><a href="#produksi" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">PT Semarang Herbal Indoplant</a></li><li><a href="#produksi" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">PT Muncul Mekar</a></li><li><a href="#produksi" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">PT Berlico Mulia Farma</a></li><li><a href="#produksi" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Muncul Nigeria Limited</a></li></ul></details></li><li><a href="#produksi" class="block w-fit rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Peluang Usaha</a></li><li><a href="#produksi" class="block w-fit rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Penghargaan</a></li><li><a href="#produksi" class="block w-fit rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Sertifikasi</a></li></ul>
             </div>
           </div></li>
           <li><a href="#produk" class="flex items-center gap-1 rounded px-2 py-3 min-[1200px]:gap-0.5 hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] min-[1200px]:px-1.5 min-[1200px]:py-2">Produk</a></li>
-          <li class="group min-[1200px]:flex min-[1200px]:h-20 min-[1200px]:items-center"><a href="#inovasi" class="flex items-center gap-1 rounded px-2 py-3 min-[1200px]:gap-0.5 hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] min-[1200px]:px-1.5 min-[1200px]:py-2 group-hover:text-[#82401a] group-focus-within:text-[#82401a]">Inovasi <svg class="h-2.5 w-2.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></a>
+          <li class="group min-[1200px]:flex min-[1200px]:h-20 min-[1200px]:items-center"><a href="#produksi" class="flex items-center gap-1 rounded px-2 py-3 min-[1200px]:gap-0.5 hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] min-[1200px]:px-1.5 min-[1200px]:py-2 group-hover:text-[#82401a] group-focus-within:text-[#82401a]">Inovasi <svg class="h-2.5 w-2.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></a>
           <div class="invisible absolute inset-x-0 top-full hidden max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-[#82401a] bg-white text-[#1c1b19] normal-case opacity-0 shadow-[0_6px_6px_-2px_#cacaca] transition-opacity duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 min-[1200px]:block">
-            <div class="mx-auto flex max-w-6xl items-center px-4 py-7">
+            <div class="mx-auto flex max-w-[1170px] items-center px-4 py-7">
               <p class="w-[205px] shrink-0 pr-4 text-[26px] leading-snug font-extrabold">Inovasi</p>
               <ul class="border-l border-[#82401a] pl-4 font-normal"><li><a href="#produksi" class="block w-fit rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Penelitian &amp; Pengembangan</a></li><li><details class="group/sub"><summary class="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] [&::-webkit-details-marker]:hidden">Pabrik Kami <svg class="h-3 w-3 transition group-open/sub:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary><ul class="mb-2 ml-1 border-l border-[#ded8d0] pl-4"><li><a href="#produksi" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Pabrik Ekstraksi</a></li><li><a href="#produksi" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Pabrik Produksi Obat Herbal Modern</a></li><li><a href="#produksi" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Pabrik Produksi Jamu</a></li><li><a href="#produksi" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Pabrik Minuman Serbuk</a></li><li><a href="#produksi" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Pabrik Minuman Siap Minum</a></li><li><a href="#produksi" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Pabrik Suplemen</a></li><li><a href="#produksi" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Pabrik Produk Farmasi</a></li><li><a href="#produksi" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Gudang Penyimpanan</a></li></ul></details></li><li><a href="#produksi" class="block w-fit rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Kualitas &amp; Keamanan Produk</a></li></ul>
             </div>
           </div></li>
           <li class="group min-[1200px]:flex min-[1200px]:h-20 min-[1200px]:items-center"><a href="#keberlanjutan" class="flex items-center gap-1 rounded px-2 py-3 min-[1200px]:gap-0.5 hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] min-[1200px]:px-1.5 min-[1200px]:py-2 group-hover:text-[#82401a] group-focus-within:text-[#82401a]">Keberlanjutan <svg class="h-2.5 w-2.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></a>
           <div class="invisible absolute inset-x-0 top-full hidden max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-[#82401a] bg-white text-[#1c1b19] normal-case opacity-0 shadow-[0_6px_6px_-2px_#cacaca] transition-opacity duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 min-[1200px]:block">
-            <div class="mx-auto flex max-w-6xl items-center px-4 py-7">
+            <div class="mx-auto flex max-w-[1170px] items-center px-4 py-7">
               <p class="w-[205px] shrink-0 pr-4 text-[26px] leading-snug font-extrabold">Keberlanjutan</p>
               <ul class="border-l border-[#82401a] pl-4 font-normal"><li><a href="#keberlanjutan" class="block w-fit rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Laporan Keberlanjutan</a></li><li><details class="group/sub"><summary class="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] [&::-webkit-details-marker]:hidden">Pelestarian Lingkungan <svg class="h-3 w-3 transition group-open/sub:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary><ul class="mb-2 ml-1 border-l border-[#ded8d0] pl-4"><li><a href="#keberlanjutan" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Go Green</a></li><li><a href="#keberlanjutan" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Agrowisata</a></li></ul></details></li><li><details class="group/sub"><summary class="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] [&::-webkit-details-marker]:hidden">Inisiatif CSR <svg class="h-3 w-3 transition group-open/sub:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary><ul class="mb-2 ml-1 border-l border-[#ded8d0] pl-4"><li><a href="#keberlanjutan" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Pengembangan Masyarakat</a></li><li><a href="#keberlanjutan" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Penciptaan Nilai Sosial</a></li><li><a href="#keberlanjutan" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Covid-19</a></li></ul></details></li><li><details class="group/sub"><summary class="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] [&::-webkit-details-marker]:hidden">Tata Kelola Perusahaan <svg class="h-3 w-3 transition group-open/sub:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary><ul class="mb-2 ml-1 border-l border-[#ded8d0] pl-4"><li><a href="#keberlanjutan" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Sekretaris Perusahaan</a></li><li><a href="#keberlanjutan" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Rapat Umum Pemegang Saham</a></li><li><a href="#keberlanjutan" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Komite Audit</a></li><li><a href="#keberlanjutan" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Komite Nominasi dan Remunerasi</a></li><li><a href="#keberlanjutan" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Audit Internal</a></li><li><a href="#keberlanjutan" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Kode Etik</a></li><li><a href="#keberlanjutan" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Kebijakan Anti Korupsi</a></li><li><a href="#keberlanjutan" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Manajemen Risiko</a></li><li><a href="#keberlanjutan" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Pelaporan Pelanggaran</a></li></ul></details></li></ul>
             </div>
           </div></li>
           <li class="group min-[1200px]:flex min-[1200px]:h-20 min-[1200px]:items-center"><a href="#investor" class="flex items-center gap-1 rounded px-2 py-3 min-[1200px]:gap-0.5 hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] min-[1200px]:px-1.5 min-[1200px]:py-2 group-hover:text-[#82401a] group-focus-within:text-[#82401a]">Investor <svg class="h-2.5 w-2.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></a>
           <div class="invisible absolute inset-x-0 top-full hidden max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-[#82401a] bg-white text-[#1c1b19] normal-case opacity-0 shadow-[0_6px_6px_-2px_#cacaca] transition-opacity duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 min-[1200px]:block">
-            <div class="mx-auto flex max-w-6xl items-center px-4 py-7">
+            <div class="mx-auto flex max-w-[1170px] items-center px-4 py-7">
               <p class="w-[205px] shrink-0 pr-4 text-[26px] leading-snug font-extrabold">Investor</p>
               <ul class="border-l border-[#82401a] pl-4 font-normal"><li><a href="#investor" class="block w-fit rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Beranda IR</a></li><li><a href="#investor" class="block w-fit rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Memahami Sido Muncul</a></li><li><a href="#investor" class="block w-fit rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Kenapa Sido Muncul?</a></li><li><details class="group/sub"><summary class="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] [&::-webkit-details-marker]:hidden">Informasi Perusahaan <svg class="h-3 w-3 transition group-open/sub:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary><ul class="mb-2 ml-1 border-l border-[#ded8d0] pl-4"><li><a href="#investor" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Lembaga Penunjang Pasar Modal</a></li></ul></details></li><li><details class="group/sub"><summary class="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] [&::-webkit-details-marker]:hidden">Informasi Keuangan <svg class="h-3 w-3 transition group-open/sub:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary><ul class="mb-2 ml-1 border-l border-[#ded8d0] pl-4"><li><a href="#investor" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Laporan Keuangan</a></li><li><a href="#investor" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Ikhtisar Keuangan</a></li><li><a href="#investor" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Presentasi Perusahaan</a></li><li><a href="#investor" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Laporan Tahunan</a></li><li><a href="#investor" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Prospektus</a></li></ul></details></li><li><a href="#investor" class="block w-fit rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Publikasi Buku</a></li><li><details class="group/sub"><summary class="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] [&::-webkit-details-marker]:hidden">Berita <svg class="h-3 w-3 transition group-open/sub:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary><ul class="mb-2 ml-1 border-l border-[#ded8d0] pl-4"><li><a href="#investor" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Pengumuman Emiten</a></li><li><a href="#investor" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Update Investor &amp; Berita</a></li><li><a href="#investor" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Tanya Jawab</a></li></ul></details></li><li><details class="group/sub"><summary class="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] [&::-webkit-details-marker]:hidden">Informasi Saham <svg class="h-3 w-3 transition group-open/sub:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary><ul class="mb-2 ml-1 border-l border-[#ded8d0] pl-4"><li><a href="#investor" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Grafik Interaktif</a></li><li><a href="#investor" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Harga Historis</a></li><li><a href="#investor" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Fundamental Saham</a></li><li><a href="#investor" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Struktur Pemegang Saham</a></li><li><a href="#investor" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Kronologi Pencatatan Saham</a></li><li><a href="#investor" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Dividen</a></li></ul></details></li><li><details class="group/sub"><summary class="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] [&::-webkit-details-marker]:hidden">Permintaan Informasi <svg class="h-3 w-3 transition group-open/sub:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary><ul class="mb-2 ml-1 border-l border-[#ded8d0] pl-4"><li><a href="#investor" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Pemberitahuan Email</a></li><li><a href="#investor" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Pusat Unduhan</a></li><li><a href="#investor" class="block rounded py-1.5 text-[15px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Kontak Hubungan Investor</a></li></ul></details></li></ul>
             </div>
           </div></li>
-          <li class="group min-[1200px]:flex min-[1200px]:h-20 min-[1200px]:items-center"><a href="#karir" class="flex items-center gap-1 rounded px-2 py-3 min-[1200px]:gap-0.5 hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] min-[1200px]:px-1.5 min-[1200px]:py-2 group-hover:text-[#82401a] group-focus-within:text-[#82401a]">Karir <svg class="h-2.5 w-2.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></a>
+          <li class="group min-[1200px]:flex min-[1200px]:h-20 min-[1200px]:items-center"><a href="#kontak" class="flex items-center gap-1 rounded px-2 py-3 min-[1200px]:gap-0.5 hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] min-[1200px]:px-1.5 min-[1200px]:py-2 group-hover:text-[#82401a] group-focus-within:text-[#82401a]">Karir <svg class="h-2.5 w-2.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></a>
           <div class="invisible absolute inset-x-0 top-full hidden max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-[#82401a] bg-white text-[#1c1b19] normal-case opacity-0 shadow-[0_6px_6px_-2px_#cacaca] transition-opacity duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 min-[1200px]:block">
-            <div class="mx-auto flex max-w-6xl items-center px-4 py-7">
+            <div class="mx-auto flex max-w-[1170px] items-center px-4 py-7">
               <p class="w-[205px] shrink-0 pr-4 text-[26px] leading-snug font-extrabold">Karir</p>
               <ul class="border-l border-[#82401a] pl-4 font-normal"><li><a href="#kontak" class="block w-fit rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Lowongan Pekerjaan</a></li><li><a href="#kontak" class="block w-fit rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Bekerja di Sido Muncul</a></li></ul>
             </div>
           </div></li>
-          <li class="group min-[1200px]:flex min-[1200px]:h-20 min-[1200px]:items-center"><a href="#news" class="flex items-center gap-1 rounded px-2 py-3 min-[1200px]:gap-0.5 hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] min-[1200px]:px-1.5 min-[1200px]:py-2 group-hover:text-[#82401a] group-focus-within:text-[#82401a]">Berita Terkini <svg class="h-2.5 w-2.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></a>
+          <li class="group min-[1200px]:flex min-[1200px]:h-20 min-[1200px]:items-center"><a href="#berita" class="flex items-center gap-1 rounded px-2 py-3 min-[1200px]:gap-0.5 hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] min-[1200px]:px-1.5 min-[1200px]:py-2 group-hover:text-[#82401a] group-focus-within:text-[#82401a]">Berita Terkini <svg class="h-2.5 w-2.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></a>
           <div class="invisible absolute inset-x-0 top-full hidden max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-[#82401a] bg-white text-[#1c1b19] normal-case opacity-0 shadow-[0_6px_6px_-2px_#cacaca] transition-opacity duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 min-[1200px]:block">
-            <div class="mx-auto flex max-w-6xl items-center px-4 py-7">
+            <div class="mx-auto flex max-w-[1170px] items-center px-4 py-7">
               <p class="w-[205px] shrink-0 pr-4 text-[26px] leading-snug font-extrabold">Berita Terkini</p>
               <ul class="border-l border-[#82401a] pl-4 font-normal"><li><a href="#berita" class="block w-fit rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Berita</a></li><li><a href="#berita" class="block w-fit rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Siaran Pers</a></li><li><a href="#berita" class="block w-fit rounded py-2.5 text-[17px] hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">Anda &amp; Kesehatan</a></li></ul>
             </div>
           </div></li>
-          <li><a href="#contact" class="flex items-center gap-1 rounded px-2 py-3 min-[1200px]:gap-0.5 hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] min-[1200px]:px-1.5 min-[1200px]:py-2">Hubungi Kami</a></li>
+          <li><a href="#kontak" class="flex items-center gap-1 rounded px-2 py-3 min-[1200px]:gap-0.5 hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a] min-[1200px]:px-1.5 min-[1200px]:py-2">Hubungi Kami</a></li>
         </ul>
 
         <!-- Ikon cari, keranjang, dan bahasa -->
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-5 border-t border-[#ded8d0] px-6 py-4 min-[1200px]:gap-4 min-[1200px]:border-0 min-[1200px]:p-0">
           <a href="#produk" aria-label="Cari produk" class="rounded p-1 hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5L21 21" stroke-linecap="round"/></svg>
           </a>
           <a href="https://www.sidomunculstore.com/" target="_blank" rel="noopener" aria-label="Sidomuncul Store (tab baru)" class="rounded p-1 hover:text-[#82401a] focus-visible:outline-2 focus-visible:outline-[#82401a]">
             <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 3h3.5l2.6 11.2a1 1 0 0 0 1 .8H19a1 1 0 0 0 1-.76L22 6H6.2L5.6 3.6A1 1 0 0 0 4.6 3"/><circle cx="9" cy="20" r="2"/><circle cx="18" cy="20" r="2"/></svg>
           </a>
+          <!-- Pilihan bahasa: tombol aktif berlatar coklat -->
+          <div class="ml-3 flex border border-[#82401a] text-[13px] min-[1200px]:ml-2" role="group" aria-label="Bahasa">
+            <button type="button" data-lang="id" lang="id" aria-pressed="true" title="Bahasa Indonesia" class="cursor-pointer bg-[#82401a] px-1 py-0.5 text-white hover:bg-[#4f240f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#82401a]">ID</button>
+            <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English" class="cursor-pointer bg-white px-1 py-0.5 text-[#82401a] hover:bg-[#f6f4f0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#82401a]">EN</button>
+          </div>
         </div>
       </nav>
     </div>
   </header>
 
+  <main id="konten">
+    <h1 class="sr-only">Sido Muncul – Jamu dan Herbal Indonesia</h1>
+
+    <!-- ================= 1. BANNER SLIDER ================= -->
+    <section id="beranda" data-slider data-auto="6000" aria-roledescription="carousel" aria-label="Banner utama" class="relative scroll-mt-20 overflow-hidden bg-[#3e3e3e]">
+      <div data-track class="flex transition-transform duration-700 ease-in-out motion-reduce:transition-none">
+        <!-- Slide 1 -->
+        <article class="relative w-full shrink-0" aria-roledescription="slide" aria-label="1 dari 6">
+          <img src="images/hero-1.jpg" alt="Aneka bumbu dan rempah alami Indonesia" class="absolute inset-0 h-full w-full object-cover">
+          <div class="relative mx-auto flex min-h-[560px] max-w-[1170px] items-end px-4 pt-56 pb-14 md:h-[calc(100vh-5rem)] md:min-h-[620px] md:items-center md:justify-end md:py-12">
+            <div class="w-full rounded-md bg-white/85 p-6 md:w-[450px] md:self-stretch md:p-10">
+              <p class="text-lg font-semibold uppercase tracking-wide text-[#82401a]">Bahan-bahan alami</p>
+              <h2 class="mt-2 text-3xl font-extrabold leading-tight text-[#4f8a12] md:text-[40px]">Untuk Kesehatan yang Lebih Baik</h2>
+              <a href="#produk" class="mt-6 inline-flex items-center gap-1 rounded text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">Selengkapnya <span aria-hidden="true">&#10230;</span></a>
+            </div>
+          </div>
+        </article>
+        <!-- Slide 2 -->
+        <article class="relative w-full shrink-0" aria-roledescription="slide" aria-label="2 dari 6">
+          <img src="images/hero-2.jpg" alt="Taman tanaman obat yang hijau dan asri" class="absolute inset-0 h-full w-full object-cover">
+          <div class="relative mx-auto flex min-h-[560px] max-w-[1170px] items-end px-4 pt-56 pb-14 md:h-[calc(100vh-5rem)] md:min-h-[620px] md:items-center md:justify-end md:py-12">
+            <div class="w-full rounded-md bg-white/85 p-6 md:w-[450px] md:self-stretch md:p-10">
+              <h2 class="text-3xl font-extrabold leading-tight text-[#4f8a12] md:text-[40px]">Proper Emas KLHK Lengkapi Pencapaian Sido Muncul di 2020</h2>
+              <p class="mt-6 text-lg font-bold leading-snug md:text-xl">Sido Muncul menerima penghargaan PROPER 2020 kategori Emas dari Kementerian Lingkungan Hidup dan Kehutanan (KLHK)...</p>
+              <a href="#berita" class="mt-6 inline-flex items-center gap-1 rounded text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">Selengkapnya <span aria-hidden="true">&#10230;</span></a>
+            </div>
+          </div>
+        </article>
+        <!-- Slide 3 -->
+        <article class="relative w-full shrink-0" aria-roledescription="slide" aria-label="3 dari 6">
+          <img src="images/hero-3.jpg" alt="Jamu tradisional Indonesia dalam gelas beserta bahan-bahannya" class="absolute inset-0 h-full w-full object-cover">
+          <div class="relative mx-auto flex min-h-[560px] max-w-[1170px] items-end px-4 pt-56 pb-14 md:h-[calc(100vh-5rem)] md:min-h-[620px] md:items-center md:justify-end md:py-12">
+            <div class="w-full rounded-md bg-white/85 p-6 md:w-[450px] md:self-stretch md:p-10">
+              <h2 class="text-3xl font-extrabold leading-tight text-[#4f8a12] md:text-[40px]">Membantu Pencernaan &amp; Daya Tahan Tubuh</h2>
+              <p class="mt-6 text-lg font-bold leading-snug md:text-xl">Pola makan dan sistem pencernaan dapat mempengaruhi daya tahan tubuh Anda</p>
+              <a href="#produk" class="mt-6 inline-flex items-center gap-1 rounded text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">Selengkapnya <span aria-hidden="true">&#10230;</span></a>
+            </div>
+          </div>
+        </article>
+        <!-- Slide 4 -->
+        <article class="relative w-full shrink-0" aria-roledescription="slide" aria-label="4 dari 6">
+          <img src="images/hero-4.jpg" alt="Warga berolahraga lari pagi di stadion" class="absolute inset-0 h-full w-full object-cover">
+          <div class="relative mx-auto flex min-h-[560px] max-w-[1170px] items-end px-4 pt-56 pb-14 md:h-[calc(100vh-5rem)] md:min-h-[620px] md:items-center md:justify-end md:py-12">
+            <div class="w-full rounded-md bg-white/85 p-6 md:w-[450px] md:self-stretch md:p-10">
+              <h2 class="text-3xl font-extrabold leading-tight text-[#4f8a12] md:text-[40px]">Nutrisi Olahraga</h2>
+              <p class="mt-6 text-lg font-bold leading-snug md:text-xl">Energi, vitamin, dan mineral untuk meningkatkan stamina saat berolahraga</p>
+              <a href="#produk" class="mt-6 inline-flex items-center gap-1 rounded text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">Selengkapnya <span aria-hidden="true">&#10230;</span></a>
+            </div>
+          </div>
+        </article>
+        <!-- Slide 5 -->
+        <article class="relative w-full shrink-0" aria-roledescription="slide" aria-label="5 dari 6">
+          <img src="images/hero-5.jpg" alt="Jamu dan rempah segar sebagai suplemen alami" class="absolute inset-0 h-full w-full object-cover">
+          <div class="relative mx-auto flex min-h-[560px] max-w-[1170px] items-end px-4 pt-56 pb-14 md:h-[calc(100vh-5rem)] md:min-h-[620px] md:items-center md:justify-end md:py-12">
+            <div class="w-full rounded-md bg-white/85 p-6 md:w-[450px] md:self-stretch md:p-10">
+              <h2 class="text-3xl font-extrabold leading-tight text-[#4f8a12] md:text-[40px]">Tingkatkan Kualitas Hidup Anda</h2>
+              <p class="mt-6 text-lg font-bold leading-snug md:text-xl">Dengan suplemen terbaik dari alam</p>
+              <a href="#produk" class="mt-6 inline-flex items-center gap-1 rounded text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">Selengkapnya <span aria-hidden="true">&#10230;</span></a>
+            </div>
+          </div>
+        </article>
+        <!-- Slide 6 -->
+        <article class="relative w-full shrink-0" aria-roledescription="slide" aria-label="6 dari 6">
+          <img src="images/hero-6.jpg" alt="Segelas wedang jahe hangat" class="absolute inset-0 h-full w-full object-cover">
+          <div class="relative mx-auto flex min-h-[560px] max-w-[1170px] items-end px-4 pt-56 pb-14 md:h-[calc(100vh-5rem)] md:min-h-[620px] md:items-center md:justify-end md:py-12">
+            <div class="w-full rounded-md bg-white/85 p-6 md:w-[450px] md:self-stretch md:p-10">
+              <h2 class="text-3xl font-extrabold leading-tight text-[#4f8a12] md:text-[40px]">Segarkan Hari Anda</h2>
+              <p class="mt-6 text-lg font-bold leading-snug md:text-xl">Memberikan kehangatan, menjaga daya tahan tubuh sehingga tubuh terjaga dan segar sepanjang hari</p>
+              <a href="#produk" class="mt-6 inline-flex items-center gap-1 rounded text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">Selengkapnya <span aria-hidden="true">&#10230;</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <button data-prev type="button" aria-label="Slide sebelumnya" class="absolute left-0 top-1/2 hidden h-[60px] w-[58px] -translate-y-1/2 items-center justify-center bg-black/50 text-white hover:bg-black/75 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#f8e749] md:flex">
+        <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>
+      </button>
+      <button data-next type="button" aria-label="Slide berikutnya" class="absolute right-0 top-1/2 hidden h-[60px] w-[58px] -translate-y-1/2 items-center justify-center bg-black/50 text-white hover:bg-black/75 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#f8e749] md:flex">
+        <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>
+      </button>
+      <div data-dots class="absolute inset-x-0 bottom-4 flex justify-center gap-2.5" role="group" aria-label="Pilih slide banner"></div>
+    </section>
+
+    <!-- ================= 2. DARI PETANI HINGGA PRODUKSI ================= -->
+    <section id="produksi" data-slider aria-roledescription="carousel" aria-labelledby="judul-produksi" class="relative scroll-mt-20 overflow-hidden bg-[#e7d420] pt-12">
+      <div class="mx-auto flex max-w-[1170px] items-center gap-6 px-4 md:gap-10">
+        <span class="h-px flex-1 bg-[#82401a]/60" aria-hidden="true"></span>
+        <h2 id="judul-produksi" class="text-center text-2xl uppercase text-[#82401a] md:text-[36px]">Dari Petani hingga Produksi</h2>
+        <span class="h-px flex-1 bg-[#82401a]/60" aria-hidden="true"></span>
+      </div>
+
+      <div class="relative mt-10">
+        <div data-track class="flex transition-transform duration-700 ease-in-out motion-reduce:transition-none">
+          <article class="grid w-full shrink-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)]" aria-roledescription="slide" aria-label="1 dari 6">
+            <div class="order-2 px-4 py-10 lg:order-1 lg:self-center lg:py-12 lg:pr-20 lg:pl-[max(2rem,calc((100vw-1140px)/2))]">
+              <h3 class="text-2xl font-extrabold md:text-[28px]">Mitra Kami</h3>
+              <p class="mt-6 text-lg font-semibold leading-8">Kami percaya bahwa bahan-bahan alami dapat menjaga kesehatan dengan baik.</p>
+              <p class="mt-4 text-lg font-semibold leading-8">Kami bekerja sama dengan petani lokal untuk memasok bahan baku kami secara baik, adil, dan sinambung.</p>
+              <a href="#keberlanjutan" class="mt-10 inline-flex items-center gap-1 rounded text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">Selengkapnya <span aria-hidden="true">&#10230;</span></a>
+            </div>
+            <img src="images/prod-1.jpg" alt="Petani meninjau ladang kunyit" class="order-1 h-64 w-full object-cover md:h-96 lg:order-2 lg:h-[600px]">
+          </article>
+          <article class="grid w-full shrink-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)]" aria-roledescription="slide" aria-label="2 dari 6">
+            <div class="order-2 px-4 py-10 lg:order-1 lg:self-center lg:py-12 lg:pr-20 lg:pl-[max(2rem,calc((100vw-1140px)/2))]">
+              <h3 class="text-2xl font-extrabold md:text-[28px]">Laboratorium Kami</h3>
+              <p class="mt-6 text-lg font-semibold leading-8">Kami menguji kualitas bahan baku produk di laboratorium yang memenuhi standar ISO 17025.</p>
+              <p class="mt-4 text-lg font-semibold leading-8">Kami memastikan bahan yang kami gunakan bebas dari pestisida dan cemaran lainnya sebelum diolah.</p>
+              <a href="#keberlanjutan" class="mt-10 inline-flex items-center gap-1 rounded text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">Selengkapnya <span aria-hidden="true">&#10230;</span></a>
+            </div>
+            <img src="images/prod-2.jpg" alt="Petugas laboratorium sedang memipet sampel" class="order-1 h-64 w-full object-cover md:h-96 lg:order-2 lg:h-[600px]">
+          </article>
+          <article class="grid w-full shrink-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)]" aria-roledescription="slide" aria-label="3 dari 6">
+            <div class="order-2 px-4 py-10 lg:order-1 lg:self-center lg:py-12 lg:pr-20 lg:pl-[max(2rem,calc((100vw-1140px)/2))]">
+              <h3 class="text-2xl font-extrabold md:text-[28px]">Proses Ekstraksi</h3>
+              <p class="mt-6 text-lg font-semibold leading-8">Kami memanfaatkan daun, bunga, kulit kayu, akar, biji, dan buah dari tanaman obat menggunakan metode yang terstandarisasi.</p>
+              <p class="mt-4 text-lg font-semibold leading-8">Ekstrak ini dimanfaatkan dalam produk makanan, minuman, obat-obatan, nutraseutikal, kosmetik, dan pertanian.</p>
+              <a href="#keberlanjutan" class="mt-10 inline-flex items-center gap-1 rounded text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">Selengkapnya <span aria-hidden="true">&#10230;</span></a>
+            </div>
+            <img src="images/prod-3.jpg" alt="Mesin ekstraksi di pusat produksi herbal" class="order-1 h-64 w-full object-cover md:h-96 lg:order-2 lg:h-[600px]">
+          </article>
+          <article class="grid w-full shrink-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)]" aria-roledescription="slide" aria-label="4 dari 6">
+            <div class="order-2 px-4 py-10 lg:order-1 lg:self-center lg:py-12 lg:pr-20 lg:pl-[max(2rem,calc((100vw-1140px)/2))]">
+              <h3 class="text-2xl font-extrabold md:text-[28px]">Proses Produksi</h3>
+              <p class="mt-6 text-lg font-semibold leading-8">Pabrik kami telah memenuhi sertifikasi ISO dan CPOB dengan kapasitas produksi sebesar 100 juta sachet produk per bulan.</p>
+              <a href="#keberlanjutan" class="mt-10 inline-flex items-center gap-1 rounded text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">Selengkapnya <span aria-hidden="true">&#10230;</span></a>
+            </div>
+            <img src="images/prod-4.jpg" alt="Tim peneliti bekerja di laboratorium produksi" class="order-1 h-64 w-full object-cover md:h-96 lg:order-2 lg:h-[600px]">
+          </article>
+          <article class="grid w-full shrink-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)]" aria-roledescription="slide" aria-label="5 dari 6">
+            <div class="order-2 px-4 py-10 lg:order-1 lg:self-center lg:py-12 lg:pr-20 lg:pl-[max(2rem,calc((100vw-1140px)/2))]">
+              <h3 class="text-2xl font-extrabold md:text-[28px]">Kendali Mutu Kami</h3>
+              <p class="mt-6 text-lg font-semibold leading-8">Kami selalu memastikan bahwa produk yang kami hasilkan telah memenuhi standar mutu tertinggi.</p>
+              <a href="#keberlanjutan" class="mt-10 inline-flex items-center gap-1 rounded text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">Selengkapnya <span aria-hidden="true">&#10230;</span></a>
+            </div>
+            <img src="images/prod-5.jpg" alt="Rimpang jahe segar hasil seleksi mutu" class="order-1 h-64 w-full object-cover md:h-96 lg:order-2 lg:h-[600px]">
+          </article>
+          <article class="grid w-full shrink-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)]" aria-roledescription="slide" aria-label="6 dari 6">
+            <div class="order-2 px-4 py-10 lg:order-1 lg:self-center lg:py-12 lg:pr-20 lg:pl-[max(2rem,calc((100vw-1140px)/2))]">
+              <h3 class="text-2xl font-extrabold md:text-[28px]">Komitmen Kami</h3>
+              <p class="mt-6 text-lg font-semibold leading-8">Kami berkomitmen untuk membuat produk yang aman dan berkualitas. Semua produk kami telah memiliki izin edar dari BPOM dan sertifikasi halal MUI.</p>
+              <a href="#keberlanjutan" class="mt-10 inline-flex items-center gap-1 rounded text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">Selengkapnya <span aria-hidden="true">&#10230;</span></a>
+            </div>
+            <img src="images/prod-6.jpg" alt="Jamu beras kencur dalam botol" class="order-1 h-64 w-full object-cover md:h-96 lg:order-2 lg:h-[600px]">
+          </article>
+        </div>
+
+        <button data-prev type="button" aria-label="Tahap sebelumnya" class="absolute top-32 left-0 flex h-[60px] w-[58px] -translate-y-1/2 items-center justify-center bg-black/50 text-white hover:bg-black/75 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#f8e749] md:top-48 lg:top-1/2 lg:left-[40.8%]">
+          <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>
+        </button>
+        <button data-next type="button" aria-label="Tahap berikutnya" class="absolute top-32 right-0 flex h-[60px] w-[58px] -translate-y-1/2 items-center justify-center bg-black/50 text-white hover:bg-black/75 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#f8e749] md:top-48 lg:top-1/2">
+          <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>
+        </button>
+        <div data-dots class="absolute top-56 right-0 left-0 flex justify-center gap-2.5 md:top-[21rem] lg:top-auto lg:bottom-6 lg:left-[40.8%]" role="group" aria-label="Pilih tahap produksi"></div>
+      </div>
+    </section>
+
+    <!-- ================= 3. HUBUNGAN INVESTOR ================= -->
+    <section id="investor" aria-labelledby="judul-investor" class="scroll-mt-20 bg-white py-12 md:py-16">
+      <div class="mx-auto max-w-[1170px] px-4">
+        <div class="flex items-center gap-6 md:gap-10">
+          <span class="h-px flex-1 bg-[#82401a]/60" aria-hidden="true"></span>
+          <h2 id="judul-investor" class="text-center text-2xl uppercase text-[#82401a] md:text-[36px]">Hubungan Investor</h2>
+          <span class="h-px flex-1 bg-[#82401a]/60" aria-hidden="true"></span>
+        </div>
+
+        <div class="mt-12 grid gap-10 md:grid-cols-2 md:gap-8">
+          <div>
+            <h3 class="text-2xl font-extrabold leading-snug md:text-[28px]">Menciptakan Nilai bagi Pemegang Saham</h3>
+            <div class="mt-3 bg-[#e7d420] p-6 md:p-9">
+              <div class="flex items-center gap-4">
+                <span class="h-px flex-1 bg-[#82401a]" aria-hidden="true"></span>
+                <p class="font-bold uppercase">Harga Saham</p>
+              </div>
+              <p class="mt-6 font-bold">PT Industri Jamu Dan Farmasi Sido Muncul Tbk</p>
+              <p class="text-2xl font-extrabold md:text-[28px]">[SIDO]</p>
+              <p class="mt-6 flex items-center gap-3 text-5xl font-black">336
+                <svg class="h-8 w-8 text-[#82401a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 5l7 7 7-7M5 12l7 7 7-7"/></svg>
+                <span class="sr-only">(turun)</span>
+              </p>
+              <p class="mt-1 text-xs text-[#4f240f]">Data contoh untuk latihan, bukan harga terkini.</p>
+              <a href="https://investor.sidomuncul.co.id/" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-1 rounded text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">Selengkapnya <span aria-hidden="true">&#10230;</span><span class="sr-only">(tab baru)</span></a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-extrabold md:text-[28px]">Pengumuman Emiten</h3>
+            <ul class="mt-3 space-y-2">
+              <li><p>10 Nov 2026</p><a href="https://investor.sidomuncul.co.id/" target="_blank" rel="noopener" class="rounded font-bold leading-7 text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-[#82401a]">Laporan Bulanan Registrasi Pemegang Efek</a></li>
+              <li><p>27 Okt 2026</p><a href="https://investor.sidomuncul.co.id/" target="_blank" rel="noopener" class="rounded font-bold leading-7 text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-[#82401a]">Penyampaian Laporan Keuangan Interim yang Tidak Diaudit</a></li>
+            </ul>
+            <h3 class="mt-8 text-2xl font-extrabold md:text-[28px]">Update Investor</h3>
+            <ul class="mt-3 space-y-2">
+              <li><p>09 Apr 2026</p><a href="https://investor.sidomuncul.co.id/" target="_blank" rel="noopener" class="rounded font-bold leading-7 text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-[#82401a]">Sido Muncul: Menjaga Kualitas Pertumbuhan dan Return di Tengah Normalisasi Ekonomi Global</a></li>
+              <li><p>27 Feb 2026</p><a href="https://investor.sidomuncul.co.id/" target="_blank" rel="noopener" class="rounded font-bold leading-7 text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-[#82401a]">Sido Muncul: Mempertahankan Pertumbuhan Berkelanjutan dan Efisiensi Operasional</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. KEBERLANJUTAN ================= -->
+    <section id="keberlanjutan" aria-labelledby="judul-keberlanjutan" class="relative scroll-mt-20 overflow-hidden bg-[#e7d420] py-12 md:py-16">
+      <!-- Dekorasi daun (hiasan saja) -->
+      <svg class="absolute -right-6 top-24 hidden h-36 w-40 text-[#2f6b2a] lg:block" viewBox="0 0 160 140" aria-hidden="true"><path d="M10 120C60 90 100 60 150 10" stroke="#6b8f4e" stroke-width="3" fill="none"/><g fill="currentColor"><ellipse cx="60" cy="85" rx="10" ry="22" transform="rotate(-40 60 85)"/><ellipse cx="90" cy="58" rx="10" ry="22" transform="rotate(-30 90 58)"/><ellipse cx="118" cy="34" rx="9" ry="20" transform="rotate(-20 118 34)"/><ellipse cx="80" cy="95" rx="9" ry="20" transform="rotate(50 80 95)" fill="#5d8f45"/><ellipse cx="110" cy="70" rx="9" ry="20" transform="rotate(60 110 70)" fill="#5d8f45"/></g></svg>
+      <svg class="absolute -left-8 bottom-24 hidden h-36 w-28 text-[#2f6b2a] lg:block" viewBox="0 0 110 140" aria-hidden="true"><path d="M5 135C40 100 60 60 70 5" stroke="#6b8f4e" stroke-width="3" fill="none"/><g fill="currentColor"><ellipse cx="45" cy="95" rx="10" ry="22" transform="rotate(30 45 95)"/><ellipse cx="62" cy="55" rx="9" ry="20" transform="rotate(20 62 55)" fill="#5d8f45"/></g></svg>
+
+      <div class="relative mx-auto max-w-[1170px] px-4">
+        <div class="flex items-center gap-6 md:gap-10">
+          <span class="h-px flex-1 bg-[#82401a]/60" aria-hidden="true"></span>
+          <h2 id="judul-keberlanjutan" class="text-center text-2xl uppercase text-[#82401a] md:text-[36px]">Keberlanjutan</h2>
+          <span class="h-px flex-1 bg-[#82401a]/60" aria-hidden="true"></span>
+        </div>
+
+        <!-- 1 kolom (HP), 2 kolom (tablet), 5 kolom (desktop) -->
+        <div class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
+          <article class="flex flex-col items-center text-center">
+            <svg class="h-28 w-28 text-[#82401a]" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M33 34c0-8 4-14 12-16-1 8-5 14-12 16zm-2 0c-7-2-10-7-11-14 7 1 11 6 11 14zm1-15c-3-4-3-9 0-13 3 4 3 9 0 13z"/><path d="M6 46l10-6c3-2 6-2 9 0l7 4h8a3 3 0 0 1 0 6h-9v2h11l12-8a3 3 0 0 1 4 4L44 58H22l-9 2z"/></svg>
+            <h3 class="mt-4 text-2xl font-extrabold leading-tight lg:text-[26px]">Pelestarian Lingkungan</h3>
+            <p class="mt-3 flex-1 font-semibold leading-7">Mengurangi dampak kegiatan usaha Perusahaan terhadap lingkungan</p>
+            <a href="#keberlanjutan" class="mt-8 rounded-full bg-[#82401a] px-11 py-3 text-white hover:bg-[#4f240f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f240f]">Selengkapnya</a>
+          </article>
+          <article class="flex flex-col items-center text-center">
+            <svg class="h-28 w-28 text-[#82401a]" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><circle cx="30" cy="10" r="5"/><path d="M22 6h16v3H22zM24 17h12l2 16h-4l-1 22h-6l-1-22h-4zM12 4h2v52h-2zM9 4h2v8H9zM15 4h2v8h-2z"/><path d="M40 44h16l-3 8H43z"/><circle cx="54" cy="56" r="4"/><path d="M46 40c2-6 7-9 12-9-1 6-5 9-12 9z"/></svg>
+            <h3 class="mt-4 text-2xl font-extrabold leading-tight lg:text-[26px]">Bisnis yang Inklusif</h3>
+            <p class="mt-3 flex-1 font-semibold leading-7">Mendukung keterlibatan petani dalam rantai pasok serta berkontribusi dalam pembangunan sosial ekonomi di sekitar kami</p>
+            <a href="#keberlanjutan" class="mt-8 rounded-full bg-[#82401a] px-11 py-3 text-white hover:bg-[#4f240f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f240f]">Selengkapnya</a>
+          </article>
+          <article class="flex flex-col items-center text-center">
+            <svg class="h-28 w-28 text-[#82401a]" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M30 2h4v6h4l-6 6-6-6h4z"/><circle cx="22" cy="20" r="5"/><circle cx="42" cy="20" r="5"/><circle cx="32" cy="27" r="5"/><path d="M14 30h16v10H14zM34 30h16v10H34zM24 34h16v10H24z"/><path d="M4 20h6v26l12 12H8L4 50zM60 20h-6v26L42 58h14l4-8z"/></svg>
+            <h3 class="mt-4 text-2xl font-extrabold leading-tight lg:text-[26px]">Kesejahteraan Pegawai</h3>
+            <p class="mt-3 flex-1 font-semibold leading-7">Menjunjung tinggi HAM dan meningkatkan kesejahteraan pegawai</p>
+            <a href="#keberlanjutan" class="mt-8 rounded-full bg-[#82401a] px-11 py-3 text-white hover:bg-[#4f240f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f240f]">Selengkapnya</a>
+          </article>
+          <article class="flex flex-col items-center text-center">
+            <svg class="h-28 w-28 text-[#82401a]" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M4 18l22-10 22 10-22 10zM4 22l20 9v26L4 48zM28 31l20-9v8H36v27l-8-4z"/><path d="M38 28h22v32H38z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M42 36l2 2 3-4M42 45l2 2 3-4M42 54l2 2 3-4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M50 36h6M50 45h6M50 54h6" stroke="currentColor" stroke-width="2.5"/></svg>
+            <h3 class="mt-4 text-2xl font-extrabold leading-tight lg:text-[26px]">Produk Berintegritas</h3>
+            <p class="mt-3 flex-1 font-semibold leading-7">Menyediakan produk berkualitas tinggi, aman, dan sehat</p>
+            <a href="#keberlanjutan" class="mt-8 rounded-full bg-[#82401a] px-11 py-3 text-white hover:bg-[#4f240f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f240f]">Selengkapnya</a>
+          </article>
+          <article class="flex flex-col items-center text-center">
+            <svg class="h-28 w-28 text-[#82401a]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M50 14A26 26 0 0 0 10 22M14 50a26 26 0 0 0 40-8"/><path d="M44 8l6 6-6 6M20 56l-6-6 6-6" stroke-linejoin="round"/><circle cx="32" cy="32" r="13"/><path d="M24 26c5 0 6 4 4 7s1 6 5 5M36 20c0 4 4 5 7 4" stroke-width="3"/></svg>
+            <h3 class="mt-4 text-2xl font-extrabold leading-tight lg:text-[26px]">Pengadaan Berkelanjutan</h3>
+            <p class="mt-3 flex-1 font-semibold leading-7">Menjamin pengadaan yang berkelanjutan dan bertanggung jawab di seluruh rantai pasok</p>
+            <a href="#keberlanjutan" class="mt-8 rounded-full bg-[#82401a] px-11 py-3 text-white hover:bg-[#4f240f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f240f]">Selengkapnya</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. PRODUK KAMI ================= -->
+    <section id="produk" data-slider aria-roledescription="carousel" aria-labelledby="judul-produk" class="scroll-mt-20 bg-white py-12 md:py-16">
+      <div class="mx-auto max-w-[1170px] px-4">
+        <div class="flex items-center gap-6 md:gap-10">
+          <span class="h-px flex-1 bg-[#82401a]/60" aria-hidden="true"></span>
+          <h2 id="judul-produk" class="text-center text-2xl uppercase text-[#82401a] md:text-[36px]">Produk Kami</h2>
+          <span class="h-px flex-1 bg-[#82401a]/60" aria-hidden="true"></span>
+        </div>
+
+        <div class="mt-10 overflow-hidden">
+          <div data-track class="flex transition-transform duration-700 ease-in-out motion-reduce:transition-none">
+            <article class="w-full shrink-0" aria-roledescription="slide" aria-label="Tolak Angin">
+              <h3 class="text-center text-2xl font-extrabold uppercase text-[#3e3e3e] md:text-[30px]">Tolak Angin</h3>
+              <div class="mt-8 grid items-center gap-8 md:grid-cols-[2fr_3fr] md:px-14">
+                <div class="mx-auto flex h-56 w-56 items-center justify-center rounded-full bg-[#fde8e8]"><img src="images/produk.svg" alt="Ilustrasi kemasan Tolak Angin" class="h-40 w-40"></div>
+                <div>
+                  <p class="text-lg font-semibold leading-8">Tolak Angin adalah herbal terstandar untuk masuk angin yang diformulasikan tahun 1930. Bahan-bahannya antara lain jahe, daun mint, adas, kayu ules, daun cengkeh, dan madu.</p>
+                  <a href="#produk" class="mt-6 inline-block rounded-full bg-[#82401a] px-11 py-3 text-white hover:bg-[#4f240f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">Selengkapnya</a>
+                </div>
+              </div>
+            </article>
+            <article class="w-full shrink-0" aria-roledescription="slide" aria-label="Kuku Bima Ener-G!">
+              <h3 class="text-center text-2xl font-extrabold uppercase text-[#3e3e3e] md:text-[30px]">Kuku Bima Ener-G!</h3>
+              <div class="mt-8 grid items-center gap-8 md:grid-cols-[2fr_3fr] md:px-14">
+                <div class="mx-auto flex h-56 w-56 items-center justify-center rounded-full bg-[#f3e6f5]"><img src="images/produk.svg" alt="Ilustrasi kemasan Kuku Bima Ener-G!" class="h-40 w-40"></div>
+                <div>
+                  <p class="text-lg font-semibold leading-8">Kuku Bima Ener-G! C1000 adalah minuman energi dengan kandungan Vitamin C 1000 mg, ginseng, royal jelly, dan Vitamin B kompleks yang baik untuk menambah stamina.</p>
+                  <a href="#produk" class="mt-6 inline-block rounded-full bg-[#82401a] px-11 py-3 text-white hover:bg-[#4f240f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">Selengkapnya</a>
+                </div>
+              </div>
+            </article>
+            <article class="w-full shrink-0" aria-roledescription="slide" aria-label="Susu Jahe Sido Muncul">
+              <h3 class="text-center text-2xl font-extrabold uppercase text-[#3e3e3e] md:text-[30px]">Susu Jahe Sido Muncul</h3>
+              <div class="mt-8 grid items-center gap-8 md:grid-cols-[2fr_3fr] md:px-14">
+                <div class="mx-auto flex h-56 w-56 items-center justify-center rounded-full bg-[#fff2d2]"><img src="images/produk.svg" alt="Ilustrasi kemasan Susu Jahe" class="h-40 w-40"></div>
+                <div>
+                  <p class="text-lg font-semibold leading-8">Susu Jahe Sido Muncul memadukan susu gurih, gula aren, dan jahe emprit bakar geprek yang memberikan kehangatan serta membantu menjaga daya tahan tubuh.</p>
+                  <a href="#produk" class="mt-6 inline-block rounded-full bg-[#82401a] px-11 py-3 text-white hover:bg-[#4f240f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">Selengkapnya</a>
+                </div>
+              </div>
+            </article>
+            <article class="w-full shrink-0" aria-roledescription="slide" aria-label="Kopi Jahe Sido Muncul">
+              <h3 class="text-center text-2xl font-extrabold uppercase text-[#3e3e3e] md:text-[30px]">Kopi Jahe Sido Muncul</h3>
+              <div class="mt-8 grid items-center gap-8 md:grid-cols-[2fr_3fr] md:px-14">
+                <div class="mx-auto flex h-56 w-56 items-center justify-center rounded-full bg-[#f6ebe2]"><img src="images/produk.svg" alt="Ilustrasi kemasan Kopi Jahe" class="h-40 w-40"></div>
+                <div>
+                  <p class="text-lg font-semibold leading-8">Minuman dari biji kopi pilihan perpaduan robusta dan arabika, susu gurih, serta jahe emprit bakar geprek yang memberikan kehangatan sepanjang hari.</p>
+                  <a href="#produk" class="mt-6 inline-block rounded-full bg-[#82401a] px-11 py-3 text-white hover:bg-[#4f240f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">Selengkapnya</a>
+                </div>
+              </div>
+            </article>
+            <article class="w-full shrink-0" aria-roledescription="slide" aria-label="Sido Muncul C-1000">
+              <h3 class="text-center text-2xl font-extrabold uppercase text-[#3e3e3e] md:text-[30px]">Sido Muncul C-1000</h3>
+              <div class="mt-8 grid items-center gap-8 md:grid-cols-[2fr_3fr] md:px-14">
+                <div class="mx-auto flex h-56 w-56 items-center justify-center rounded-full bg-[#fff7c2]"><img src="images/produk.svg" alt="Ilustrasi kemasan Vitamin C 1000" class="h-40 w-40"></div>
+                <div>
+                  <p class="text-lg font-semibold leading-8">Kombinasi Vitamin C 1000 mg, Vitamin E, Vitamin B kompleks, dan madu — pilihan tepat untuk membantu meningkatkan daya tahan tubuh. Tersedia dalam rasa lemon dan jeruk manis.</p>
+                  <a href="#produk" class="mt-6 inline-block rounded-full bg-[#82401a] px-11 py-3 text-white hover:bg-[#4f240f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">Selengkapnya</a>
+                </div>
+              </div>
+            </article>
+            <article class="w-full shrink-0" aria-roledescription="slide" aria-label="Sari Kunyit Soft Capsule">
+              <h3 class="text-center text-2xl font-extrabold uppercase text-[#3e3e3e] md:text-[30px]">Sari Kunyit Soft Capsule</h3>
+              <div class="mt-8 grid items-center gap-8 md:grid-cols-[2fr_3fr] md:px-14">
+                <div class="mx-auto flex h-56 w-56 items-center justify-center rounded-full bg-[#eef6e3]"><img src="images/produk.svg" alt="Ilustrasi kemasan Sari Kunyit" class="h-40 w-40"></div>
+                <div>
+                  <p class="text-lg font-semibold leading-8">Ekstrak kunyit terstandar untuk memelihara kesehatan lambung, meringankan gangguan lambung, serta membantu meningkatkan imunitas tubuh. Dikemas dalam sediaan praktis (soft capsule).</p>
+                  <a href="#produk" class="mt-6 inline-block rounded-full bg-[#82401a] px-11 py-3 text-white hover:bg-[#4f240f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#82401a]">Selengkapnya</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Strip logo produk dengan panah kuning -->
+        <div class="relative mt-14 flex items-stretch">
+          <button data-prev type="button" aria-label="Produk sebelumnya" class="z-10 flex w-14 shrink-0 items-center justify-center bg-[#e7d420] text-[#82401a] [clip-path:polygon(0_50%,100%_0,100%_100%)] hover:bg-[#f8e749] focus-visible:outline-2 focus-visible:outline-[#82401a] md:w-[90px] md:[clip-path:polygon(0_20%,100%_0,100%_100%,0_80%)]">
+            <svg class="ml-3 h-7 w-7 md:ml-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3L6 12l10 9z"/></svg>
+          </button>
+          <div class="-mx-px flex flex-1 gap-px overflow-x-auto" role="group" aria-label="Pilih produk">
+            <button data-goto="0" type="button" class="flex h-[100px] min-w-[160px] flex-1 items-center justify-center border border-[#ded8d0] bg-white text-2xl font-black italic tracking-wider text-[#e30613] hover:bg-[#f6f4f0] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#82401a]">TOLAK ANGIN</button>
+            <button data-goto="1" type="button" class="flex h-[100px] min-w-[160px] flex-1 flex-col items-center justify-center border border-[#ded8d0] bg-white leading-none hover:bg-[#f6f4f0] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#82401a]"><span class="text-2xl font-black text-[#d6337a]">KukuBima</span><span class="text-xl font-black italic text-[#6a5acd]">ENER-G!</span></button>
+            <button data-goto="2" type="button" class="flex h-[100px] min-w-[160px] flex-1 flex-col items-center justify-center border border-[#ded8d0] bg-white hover:bg-[#f6f4f0] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#82401a]"><span class="text-[10px] tracking-widest text-[#82401a]">SIDOMUNCUL</span><span class="text-3xl font-black italic text-[#e08a1e]">SusuJahe</span></button>
+            <button data-goto="3" type="button" class="flex h-[100px] min-w-[160px] flex-1 flex-col items-center justify-center border border-[#ded8d0] bg-white hover:bg-[#f6f4f0] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#82401a]"><span class="text-[10px] tracking-widest text-[#82401a]">SIDOMUNCUL</span><span class="text-3xl font-black italic text-[#9a5a1a]">KopiJahe</span></button>
+            <button data-goto="4" type="button" class="flex h-[100px] min-w-[160px] flex-1 flex-col items-center justify-center border border-[#ded8d0] bg-white hover:bg-[#f6f4f0] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#82401a]"><span class="text-[10px] tracking-widest text-[#82401a]">SIDOMUNCUL</span><span class="text-2xl font-bold text-[#3f9b3a]">Vitamin <span class="text-[#e07b00]">C1000</span></span></button>
+            <button data-goto="5" type="button" class="flex h-[100px] min-w-[160px] flex-1 flex-col items-center justify-center border border-[#ded8d0] bg-white hover:bg-[#f6f4f0] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#82401a]"><span class="text-[10px] tracking-widest text-[#82401a]">SIDOMUNCUL</span><span class="text-2xl font-extrabold text-[#e07b00]">SARI KUNYIT</span><span class="text-[11px] tracking-widest text-[#3e3e3e]">SOFTGEL CAPSULE</span></button>
+          </div>
+          <button data-next type="button" aria-label="Produk berikutnya" class="z-10 flex w-14 shrink-0 items-center justify-center bg-[#e7d420] text-[#82401a] [clip-path:polygon(0_0,100%_50%,0_100%)] hover:bg-[#f8e749] focus-visible:outline-2 focus-visible:outline-[#82401a] md:w-[90px] md:[clip-path:polygon(0_0,100%_20%,100%_80%,0_100%)]">
+            <svg class="mr-3 h-7 w-7 md:mr-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 3l10 9-10 9z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. BERITA TERBARU ================= -->
+    <section id="berita" aria-labelledby="judul-berita" class="scroll-mt-20 bg-[#e7d420] py-12 md:py-20">
+      <div class="mx-auto max-w-[1170px] px-4">
+        <div class="flex items-center gap-6 md:gap-10">
+          <span class="h-px flex-1 bg-[#82401a]/60" aria-hidden="true"></span>
+          <h2 id="judul-berita" class="text-center text-2xl uppercase text-[#82401a] md:text-[36px]">Berita Terbaru</h2>
+          <span class="h-px flex-1 bg-[#82401a]/60" aria-hidden="true"></span>
+        </div>
+
+        <!-- 1 kolom (HP), 3 kolom (desktop) -->
+        <div class="mt-12 grid gap-8 md:grid-cols-3 md:gap-[30px]">
+          <article class="relative flex min-h-[250px] flex-col overflow-hidden bg-white p-5">
+            <img src="images/news-bg.jpg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-10">
+            <p class="relative flex items-center gap-1.5 text-sm"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18v16H3zm2 5v9h14v-9zM7 2h2v4H7zm8 0h2v4h-2z"/></svg><time datetime="2024-05-15">15 Mei 2024</time></p>
+            <h3 class="relative mt-4 line-clamp-3 text-[17px] font-medium leading-[1.75]">Membagikan Dividen Sebesar Rp 540 Milyar, SIDO Optimis Mengejar Kinerja Positif Hingga Akhir Tahun</h3>
+            <a href="#berita" class="relative mt-auto inline-flex items-center gap-1 self-start rounded pt-4 text-[17px] text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#82401a]">Selengkapnya <span aria-hidden="true">&#10230;</span></a>
+          </article>
+          <article class="relative flex min-h-[250px] flex-col overflow-hidden bg-white p-5">
+            <img src="images/news-bg.jpg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-10">
+            <p class="relative flex items-center gap-1.5 text-sm"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18v16H3zm2 5v9h14v-9zM7 2h2v4H7zm8 0h2v4h-2z"/></svg><time datetime="2024-04-24">24 April 2024</time></p>
+            <h3 class="relative mt-4 line-clamp-3 text-[17px] font-medium leading-[1.75]">Penandatanganan Perjanjian Kerjasama Tentang Penunjukan Sub Distributor ("Perjanjian") antara PT Muncul Mekar Anak Perusahaan PT Industri Jamu dan Farmasi Sido Muncul Tbk dengan PT Atri Distribusindo</h3>
+            <a href="#berita" class="relative mt-auto inline-flex items-center gap-1 self-start rounded pt-4 text-[17px] text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#82401a]">Selengkapnya <span aria-hidden="true">&#10230;</span></a>
+          </article>
+          <article class="relative flex min-h-[250px] flex-col overflow-hidden bg-white p-5">
+            <img src="images/news-bg.jpg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-10">
+            <p class="relative flex items-center gap-1.5 text-sm"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18v16H3zm2 5v9h14v-9zM7 2h2v4H7zm8 0h2v4h-2z"/></svg><time datetime="2024-04-08">08 April 2024</time></p>
+            <h3 class="relative mt-4 line-clamp-3 text-[17px] font-medium leading-[1.75]">Affinity Equity Partners concludes its successful partnership with Sido Muncul (Indonesia's #1 herbal medicine player)</h3>
+            <a href="#berita" class="relative mt-auto inline-flex items-center gap-1 self-start rounded pt-4 text-[17px] text-[#82401a] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#82401a]">Selengkapnya <span aria-hidden="true">&#10230;</span></a>
+          </article>
+        </div>
+        <div class="mt-8 text-center">
+          <a href="#berita" class="inline-block rounded-full bg-[#82401a] px-11 py-3 text-white hover:bg-[#4f240f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4f240f]">Selengkapnya</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer id="kontak" class="scroll-mt-20 bg-[#3e3e3e] text-white">
+    <div class="mx-auto max-w-[1170px] px-4 pt-10 pb-8">
+      <div class="flex flex-col gap-4 border-b border-white/70 pb-3 md:flex-row md:items-end md:justify-between">
+        <img src="images/logo-sidomuncul-75-bw-sm.png" alt="Logo 75 Tahun Sido Muncul" class="h-10 w-auto self-start md:ml-8">
+        <p class="text-sm md:text-[15px]">Copyright © Sidomuncul 2026 - All Right Reserved</p>
+      </div>
+      <nav aria-label="Tautan footer" class="mt-3">
+        <ul class="flex flex-wrap gap-x-2 gap-y-2 text-sm md:px-4 md:text-[15px]">
+          <li><a href="#beranda" class="rounded px-1 hover:text-[#f8e749] hover:underline focus-visible:outline-2 focus-visible:outline-[#f8e749]">Beranda</a></li>
+          <li><a href="#investor" class="rounded px-1 hover:text-[#f8e749] hover:underline focus-visible:outline-2 focus-visible:outline-[#f8e749]">Hubungan Investor</a></li>
+          <li><a href="#produksi" class="rounded px-1 hover:text-[#f8e749] hover:underline focus-visible:outline-2 focus-visible:outline-[#f8e749]">Entitas Anak</a></li>
+          <li><a href="https://www.sidomunculstore.com/" target="_blank" rel="noopener" class="rounded px-1 hover:text-[#f8e749] hover:underline focus-visible:outline-2 focus-visible:outline-[#f8e749]">Sidomuncul Store<span class="sr-only"> (tab baru)</span></a></li>
+          <li><a href="https://eproc.sidomuncul.co.id/" target="_blank" rel="noopener" class="rounded px-1 hover:text-[#f8e749] hover:underline focus-visible:outline-2 focus-visible:outline-[#f8e749]">e-Procurement<span class="sr-only"> (tab baru)</span></a></li>
+          <li><a href="#kontak" class="rounded px-1 hover:text-[#f8e749] hover:underline focus-visible:outline-2 focus-visible:outline-[#f8e749]">Hubungi Kami</a></li>
+        </ul>
+      </nav>
+
+      <div class="mt-8 flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:px-5">
+        <p class="flex items-center gap-1.5 md:text-[15px]">SIDO <svg class="h-3 w-3 text-[#e7d420]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M5 4l7 7 7-7M5 12l7 7 7-7"/></svg><span class="sr-only">turun</span> 336 (-0,59 %)</p>
+        <ul class="flex gap-2.5" aria-label="Media sosial">
+          <li><a href="https://www.facebook.com/sidomunculcorp/" target="_blank" rel="noopener" aria-label="Facebook (tab baru)" class="flex h-10 w-10 items-center justify-center rounded-full border border-white hover:bg-white hover:text-[#3e3e3e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f8e749]"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a></li>
+          <li><a href="https://twitter.com/Sidomuncul_Corp" target="_blank" rel="noopener" aria-label="Twitter (tab baru)" class="flex h-10 w-10 items-center justify-center rounded-full border border-white hover:bg-white hover:text-[#3e3e3e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f8e749]"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 5c-.8.4-1.7.6-2.6.7.9-.6 1.6-1.4 2-2.5-.9.5-1.9.9-2.9 1.1A4.5 4.5 0 0 0 11.8 8 12.8 12.8 0 0 1 2.5 3.3a4.5 4.5 0 0 0 1.4 6 4.4 4.4 0 0 1-2-.6v.1a4.5 4.5 0 0 0 3.6 4.4 4.5 4.5 0 0 1-2 .1 4.5 4.5 0 0 0 4.2 3.1A9 9 0 0 1 1 18.3 12.8 12.8 0 0 0 7.9 20c8.3 0 12.8-6.9 12.8-12.8v-.6c.9-.6 1.7-1.4 2.3-2.4z"/></svg></a></li>
+          <li><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube (tab baru)" class="flex h-10 w-10 items-center justify-center rounded-full border border-white hover:bg-white hover:text-[#3e3e3e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f8e749]"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.5 3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.5 31 31 0 0 0-.4-4.5zM9.7 15V9l5.8 3z"/></svg></a></li>
+          <li><a href="https://www.instagram.com/sidomuncultbk/" target="_blank" rel="noopener" aria-label="Instagram (tab baru)" class="flex h-10 w-10 items-center justify-center rounded-full border border-white hover:bg-white hover:text-[#3e3e3e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f8e749]"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a></li>
+          <li><a href="https://id.linkedin.com/company/pt-industri-jamu-dan-farmasi-sido-muncul" target="_blank" rel="noopener" aria-label="LinkedIn (tab baru)" class="flex h-10 w-10 items-center justify-center rounded-full border border-white hover:bg-white hover:text-[#3e3e3e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f8e749]"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm5 6h3.8v1.7c.6-1 1.9-2 3.9-2 4 0 4.3 2.6 4.3 6V21h-4v-5.5c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21h-4z"/></svg></a></li>
+        </ul>
+      </div>
+
+      <!-- Keterangan tugas & kredit foto berlisensi bebas -->
+      <details class="mt-8 border-t border-white/20 pt-4 text-xs text-white/75">
+        <summary class="cursor-pointer rounded hover:text-white focus-visible:outline-2 focus-visible:outline-[#f8e749]">Halaman latihan Final Project Web 1 – bukan situs resmi. Kredit foto (Wikimedia Commons)</summary>
+        <p class="mt-3">Foto produk dan foto asli Sido Muncul tidak digunakan. Semua foto berasal dari Wikimedia Commons dengan lisensi bebas:</p>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          <li>Banner 1: <a class="underline hover:text-white" href="https://commons.wikimedia.org/wiki/File:Bumbu_dan_Rempah_-_rempah.jpg" target="_blank" rel="noopener">Bumbu dan Rempah - rempah</a> – Galeri ega, CC BY-SA 4.0</li>
+          <li>Banner 2: <a class="underline hover:text-white" href="https://commons.wikimedia.org/wiki/File:Medicinal_herbs_garden_hospital.JPG" target="_blank" rel="noopener">Medicinal herbs garden hospital</a> – Mattes, Public domain</li>
+          <li>Banner 3: <a class="underline hover:text-white" href="https://commons.wikimedia.org/wiki/File:Traditional_herbal_medicine_of_Jamu.jpg" target="_blank" rel="noopener">Traditional herbal medicine of Jamu</a> – Wisnu Bangun Saputro, CC BY-SA 4.0</li>
+          <li>Banner 4: <a class="underline hover:text-white" href="https://commons.wikimedia.org/wiki/File:Sunday_Morning_Jogging_at_Stadion_Benteng.jpg" target="_blank" rel="noopener">Sunday Morning Jogging at Stadion Benteng</a> – Eka Fitriani 17, CC BY 4.0</li>
+          <li>Banner 5: <a class="underline hover:text-white" href="https://commons.wikimedia.org/wiki/File:Jamu.jpg" target="_blank" rel="noopener">Jamu</a> – dpinpin, CC BY 2.0</li>
+          <li>Banner 6: <a class="underline hover:text-white" href="https://commons.wikimedia.org/wiki/File:Wedang_Jahe.jpg" target="_blank" rel="noopener">Wedang Jahe</a> – Gunawan Kartapranata, CC BY-SA 4.0</li>
+          <li>Produksi 1: <a class="underline hover:text-white" href="https://commons.wikimedia.org/wiki/File:Turmeric_field_visit.jpg" target="_blank" rel="noopener">Turmeric field visit</a> – Vinayaktvg, CC BY-SA 4.0</li>
+          <li>Produksi 2: <a class="underline hover:text-white" href="https://commons.wikimedia.org/wiki/File:Pipetting.jpg" target="_blank" rel="noopener">Pipetting</a> – Diane A. Reid, Public domain</li>
+          <li>Produksi 3: <a class="underline hover:text-white" href="https://commons.wikimedia.org/wiki/File:Extractor_Machine_at_Herbal_Production_Center_01.jpg" target="_blank" rel="noopener">Extractor Machine at Herbal Production Center 01</a> – Oloyedegk, CC BY-SA 4.0</li>
+          <li>Produksi 4: <a class="underline hover:text-white" href="https://commons.wikimedia.org/wiki/File:A_group_of_scientists_working_in_a_laboratory_Esculab.jpg" target="_blank" rel="noopener">A group of scientists working in a laboratory</a> – Esculab, CC0</li>
+          <li>Produksi 5: <a class="underline hover:text-white" href="https://commons.wikimedia.org/wiki/File:Fresh_ginger_rhizome_01.jpg" target="_blank" rel="noopener">Fresh ginger rhizome 01</a> – Friday musa, CC BY-SA 4.0</li>
+          <li>Produksi 6: <a class="underline hover:text-white" href="https://commons.wikimedia.org/wiki/File:Jamu_Beras_Kencur_(Keras).jpg" target="_blank" rel="noopener">Jamu Beras Kencur (Keras)</a> – Mallory Cessair, CC BY-SA 4.0</li>
+          <li>Latar berita: <a class="underline hover:text-white" href="https://commons.wikimedia.org/wiki/File:Herbs_and_spice_on_board_(Unsplash).jpg" target="_blank" rel="noopener">Herbs and spice on board</a> – Chinh Le Duc, CC0</li>
+        </ul>
+      </details>
+    </div>
+  </footer>
+
+  <!-- Tombol Himbauan mengambang -->
+  <button id="himbauan-btn" type="button" aria-haspopup="dialog" aria-controls="himbauan"
+    class="fixed right-4 bottom-4 z-40 border-4 border-[#e7d420] bg-white px-3 py-1.5 text-lg text-[#82401a] shadow-lg hover:bg-[#fff2d2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#82401a]">Himbauan</button>
+
+  <!-- ================= POPUP HIMBAUAN (muncul saat halaman dibuka) ================= -->
+  <dialog id="himbauan" aria-labelledby="judul-himbauan" class="m-auto w-[calc(100%-2rem)] max-w-[1100px] rounded-sm bg-white p-0 backdrop:bg-black/60">
+    <div class="relative px-4 pt-8 pb-6 md:px-5">
+      <button id="himbauan-tutup" type="button" aria-label="Tutup himbauan" class="absolute top-4 right-5 rounded p-1 text-[#82401a] hover:text-[#4f240f] focus-visible:outline-2 focus-visible:outline-[#82401a]">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <h2 id="judul-himbauan" class="text-center text-2xl font-extrabold text-[#82401a] md:text-[30px]">Himbauan</h2>
+      <span class="mx-auto mt-3 block h-0.5 w-14 bg-[#e7d420]" aria-hidden="true"></span>
+
+      <div data-slider data-auto="7000" class="relative mt-5 overflow-hidden" aria-roledescription="carousel" aria-label="Pesan himbauan">
+        <div data-track class="flex transition-transform duration-700 ease-in-out motion-reduce:transition-none">
+          <article class="w-full shrink-0 bg-gradient-to-br from-white via-white to-[#fbd22a] p-6 md:p-10" aria-roledescription="slide" aria-label="1 dari 2">
+            <p class="mx-auto w-fit rounded-full border-4 border-[#e7a91c] bg-[#fbd22a] px-6 py-2 text-center text-2xl font-black tracking-wide text-white [text-shadow:2px_2px_0_#4f240f] md:text-5xl">WASPADA PENIPUAN</p>
+            <h3 class="mt-6 text-center text-base font-extrabold md:text-xl">Pemberitahuan Penipuan Lowongan Kerja dan Undian Berhadiah yang Mengatasnamakan Perusahaan</h3>
+            <p class="mx-auto mt-4 max-w-3xl text-center leading-7">Perusahaan tidak pernah mengadakan undian berhadiah dan tidak menyebarkan info lowongan kerja melalui media selain website dan akun resmi perusahaan.</p>
+            <p class="mx-auto mt-4 max-w-3xl bg-[#fbd22a] px-4 py-2 text-center font-bold text-[#4f240f]">Dalam proses rekrutmen tidak pernah meminta uang atau imbalan dalam bentuk apa pun. Penipuan adalah tindakan kriminal dan pelakunya dapat dipidana.</p>
+          </article>
+          <article class="w-full shrink-0 bg-gradient-to-br from-white via-white to-[#fbd22a] p-6 md:p-10" aria-roledescription="slide" aria-label="2 dari 2">
+            <p class="mx-auto w-fit rounded-full border-4 border-[#e7a91c] bg-[#fbd22a] px-6 py-2 text-center text-2xl font-black tracking-wide text-white [text-shadow:2px_2px_0_#4f240f] md:text-5xl">WASPADA PENIPUAN</p>
+            <h3 class="mt-6 text-center text-base font-extrabold md:text-xl">Pemberitahuan Penipuan Undangan Pengadaan Bahan Baku</h3>
+            <p class="mx-auto mt-4 max-w-3xl text-center leading-7">Surat undangan pengadaan atau pembelian bahan baku yang menggunakan kop surat perusahaan tanpa konfirmasi resmi adalah <strong>surat palsu</strong> dan merupakan <strong>penipuan</strong>.</p>
+            <p class="mx-auto mt-4 max-w-3xl text-center leading-7">Mohon para pemasok berhati-hati dan selalu melakukan konfirmasi melalui kontak resmi perusahaan.</p>
+          </article>
+        </div>
+        <div data-dots class="mt-4 flex justify-center gap-2.5" role="group" aria-label="Pilih pesan himbauan"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // ---------- Menu HP ----------
+    const menuBtn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu-utama');
+    menuBtn.addEventListener('click', () => {
+      const open = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!open));
+      menu.classList.toggle('hidden');
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      if (window.innerWidth < 1200) { menu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false'); }
+    }));
+
+    // ---------- Slider serbaguna (dipakai banner, produksi, produk, himbauan) ----------
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function makeSlider(root) {
+      const track = root.querySelector('[data-track]');
+      const slides = [...track.children];
+      const dotsWrap = root.querySelector('[data-dots]');
+      const gotoBtns = root.querySelectorAll('[data-goto]');
+      let current = 0, paused = false;
+
+      const dots = slides.map((_, i) => {
+        if (!dotsWrap) return null;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'h-3 w-3 rounded-full bg-[#82401a] hover:scale-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f240f]';
+        b.setAttribute('aria-label', 'Tampilkan slide ' + (i + 1));
+        b.addEventListener('click', () => go(i));
+        dotsWrap.appendChild(b);
+        return b;
+      });
+
+      function go(n) {
+        current = (n + slides.length) % slides.length;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        slides.forEach((s, i) => { s.inert = i !== current; s.setAttribute('aria-hidden', String(i !== current)); });
+        dots.forEach((d, i) => {
+          if (!d) return;
+          d.classList.toggle('bg-[#e7d420]', i === current);
+          d.classList.toggle('bg-[#82401a]', i !== current);
+          if (i === current) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+        });
+        gotoBtns.forEach((b, i) => {
+          b.classList.toggle('border-[#82401a]', i === current);
+          b.classList.toggle('border-[#ded8d0]', i !== current);
+          if (i === current) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+        });
+      }
+
+      root.querySelectorAll('[data-prev]').forEach(b => b.addEventListener('click', () => go(current - 1)));
+      root.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => go(current + 1)));
+      gotoBtns.forEach(b => b.addEventListener('click', () => go(Number(b.dataset.goto))));
+
+      // Geser dengan sentuhan (swipe)
+      let startX = null;
+      track.addEventListener('touchstart', e => startX = e.touches[0].clientX, { passive: true });
+      track.addEventListener('touchend', e => {
+        if (startX === null) return;
+        const diff = e.changedTouches[0].clientX - startX;
+        if (Math.abs(diff) > 50) go(current + (diff < 0 ? 1 : -1));
+        startX = null;
+      });
+
+      // Geser otomatis, berhenti saat kursor/fokus berada di slider
+      const delay = Number(root.dataset.auto || 0);
+      if (delay && !reduceMotion) {
+        ['mouseenter', 'focusin'].forEach(ev => root.addEventListener(ev, () => paused = true));
+        ['mouseleave', 'focusout'].forEach(ev => root.addEventListener(ev, () => paused = false));
+        setInterval(() => { if (!paused) go(current + 1); }, delay);
+      }
+      go(0);
+    }
+    document.querySelectorAll('[data-slider]').forEach(makeSlider);
+
+    // ---------- Popup Himbauan: tampil saat halaman dibuka, bisa dibuka lagi lewat tombol ----------
+    const dialog = document.getElementById('himbauan');
+    document.getElementById('himbauan-btn').addEventListener('click', () => dialog.showModal());
+    document.getElementById('himbauan-tutup').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+    window.addEventListener('load', () => { if (!location.hash) dialog.showModal(); });
+
+    // ---------- Pilihan bahasa (ID / EN) ----------
+    // Kamus Indonesia -> Inggris. Teks yang tidak ada di kamus (nama produk, nama orang) dibiarkan.
+    const EN = {
+      // Navigasi & umum
+      'Lewati ke konten utama': 'Skip to main content', 'Buka menu navigasi': 'Open navigation menu',
+      'Beranda': 'Home', 'Tentang': 'About', 'Tentang Kami': 'About Us', 'Produk': 'Products', 'Inovasi': 'Innovation',
+      'Keberlanjutan': 'Sustainability', 'Investor': 'Investor', 'Karir': 'Careers', 'Berita Terkini': 'Latest News',
+      'Hubungi Kami': 'Contact Us', 'Selengkapnya': 'Read more', 'Bahasa': 'Language',
+      'Cari produk': 'Search products', 'Sidomuncul Store (tab baru)': 'Sidomuncul Store (new tab)', '(tab baru)': '(new tab)',
+      'Navigasi utama': 'Main navigation', 'Tautan footer': 'Footer links', 'Media sosial': 'Social media',
+      // Megamenu: Tentang
+      'Sekilas Sido Muncul': 'Sido Muncul at a Glance', 'Sejarah': 'History', 'Visi & Misi': 'Vision & Mission',
+      'Manajemen': 'Management', 'Laporan Dewan Komisaris': 'Board of Commissioners Report', 'Laporan Direksi': 'Board of Directors Report',
+      'Dewan Komisaris': 'Board of Commissioners', 'Direksi': 'Board of Directors', 'Struktur Organisasi': 'Organizational Structure',
+      'Struktur Grup': 'Group Structure', 'Entitas Anak': 'Subsidiaries', 'Peluang Usaha': 'Business Opportunities',
+      'Penghargaan': 'Awards', 'Sertifikasi': 'Certifications',
+      // Megamenu: Inovasi
+      'Penelitian & Pengembangan': 'Research & Development', 'Pabrik Kami': 'Our Factories', 'Pabrik Ekstraksi': 'Extraction Plant',
+      'Pabrik Produksi Obat Herbal Modern': 'Modern Herbal Medicine Plant', 'Pabrik Produksi Jamu': 'Jamu Production Plant',
+      'Pabrik Minuman Serbuk': 'Powdered Beverage Plant', 'Pabrik Minuman Siap Minum': 'Ready-to-Drink Beverage Plant',
+      'Pabrik Suplemen': 'Supplement Plant', 'Pabrik Produk Farmasi': 'Pharmaceutical Plant', 'Gudang Penyimpanan': 'Warehouse',
+      'Kualitas & Keamanan Produk': 'Product Quality & Safety',
+      // Megamenu: Keberlanjutan
+      'Laporan Keberlanjutan': 'Sustainability Report', 'Pelestarian Lingkungan': 'Environmental Conservation',
+      'Agrowisata': 'Agrotourism', 'Inisiatif CSR': 'CSR Initiatives', 'Pengembangan Masyarakat': 'Community Development',
+      'Penciptaan Nilai Sosial': 'Creating Social Value', 'Tata Kelola Perusahaan': 'Corporate Governance',
+      'Sekretaris Perusahaan': 'Corporate Secretary', 'Rapat Umum Pemegang Saham': 'General Meeting of Shareholders',
+      'Komite Audit': 'Audit Committee', 'Komite Nominasi dan Remunerasi': 'Nomination and Remuneration Committee',
+      'Audit Internal': 'Internal Audit', 'Kode Etik': 'Code of Conduct', 'Kebijakan Anti Korupsi': 'Anti-Corruption Policy',
+      'Manajemen Risiko': 'Risk Management', 'Pelaporan Pelanggaran': 'Whistleblowing',
+      // Megamenu: Investor
+      'Beranda IR': 'IR Home', 'Memahami Sido Muncul': 'Understanding Sido Muncul', 'Kenapa Sido Muncul?': 'Why Sido Muncul?',
+      'Informasi Perusahaan': 'Corporate Information', 'Lembaga Penunjang Pasar Modal': 'Capital Market Supporting Institutions',
+      'Informasi Keuangan': 'Financial Information', 'Laporan Keuangan': 'Financial Statements', 'Ikhtisar Keuangan': 'Financial Highlights',
+      'Presentasi Perusahaan': 'Company Presentation', 'Laporan Tahunan': 'Annual Report', 'Prospektus': 'Prospectus',
+      'Publikasi Buku': 'Book Publications', 'Berita': 'News', 'Pengumuman Emiten': 'Issuer Announcements',
+      'Update Investor & Berita': 'Investor Updates & News', 'Tanya Jawab': 'FAQ', 'Informasi Saham': 'Stock Information',
+      'Grafik Interaktif': 'Interactive Chart', 'Harga Historis': 'Historical Price', 'Fundamental Saham': 'Stock Fundamentals',
+      'Struktur Pemegang Saham': 'Shareholding Structure', 'Kronologi Pencatatan Saham': 'Share Listing Chronology',
+      'Dividen': 'Dividends', 'Permintaan Informasi': 'Information Request', 'Pemberitahuan Email': 'Email Alerts',
+      'Pusat Unduhan': 'Download Center', 'Kontak Hubungan Investor': 'Investor Relations Contact',
+      // Megamenu: Karir & Berita
+      'Lowongan Pekerjaan': 'Job Vacancies', 'Bekerja di Sido Muncul': 'Working at Sido Muncul',
+      'Siaran Pers': 'Press Releases', 'Anda & Kesehatan': 'You & Health',
+      // Banner
+      'Sido Muncul – Jamu dan Herbal Indonesia': 'Sido Muncul – Indonesian Jamu and Herbal Products',
+      'Banner utama': 'Main banner', 'Slide sebelumnya': 'Previous slide', 'Slide berikutnya': 'Next slide',
+      'Pilih slide banner': 'Choose banner slide',
+      'Bahan-bahan alami': 'Natural ingredients', 'Untuk Kesehatan yang Lebih Baik': 'For Better Health',
+      'Proper Emas KLHK Lengkapi Pencapaian Sido Muncul di 2020': 'KLHK Gold PROPER Completes Sido Muncul\'s Achievements in 2020',
+      'Sido Muncul menerima penghargaan PROPER 2020 kategori Emas dari Kementerian Lingkungan Hidup dan Kehutanan (KLHK)...': 'Sido Muncul received the 2020 Gold PROPER award from the Ministry of Environment and Forestry (KLHK)...',
+      'Membantu Pencernaan & Daya Tahan Tubuh': 'Supports Digestion & Immunity',
+      'Pola makan dan sistem pencernaan dapat mempengaruhi daya tahan tubuh Anda': 'Your diet and digestive system can affect your immunity',
+      'Nutrisi Olahraga': 'Sports Nutrition',
+      'Energi, vitamin, dan mineral untuk meningkatkan stamina saat berolahraga': 'Energy, vitamins and minerals to boost stamina while exercising',
+      'Tingkatkan Kualitas Hidup Anda': 'Improve Your Quality of Life', 'Dengan suplemen terbaik dari alam': 'With the best supplements from nature',
+      'Segarkan Hari Anda': 'Refresh Your Day',
+      'Memberikan kehangatan, menjaga daya tahan tubuh sehingga tubuh terjaga dan segar sepanjang hari': 'Brings warmth and supports immunity so your body stays fit and fresh all day',
+      'Aneka bumbu dan rempah alami Indonesia': 'A variety of natural Indonesian herbs and spices',
+      'Taman tanaman obat yang hijau dan asri': 'A lush green medicinal plant garden',
+      'Jamu tradisional Indonesia dalam gelas beserta bahan-bahannya': 'Traditional Indonesian jamu in glasses with its ingredients',
+      'Warga berolahraga lari pagi di stadion': 'People jogging in the morning at a stadium',
+      'Jamu dan rempah segar sebagai suplemen alami': 'Jamu and fresh spices as natural supplements',
+      'Segelas wedang jahe hangat': 'A glass of warm ginger drink (wedang jahe)',
+      // Dari petani hingga produksi
+      'Dari Petani hingga Produksi': 'From Farm to Production', 'Tahap sebelumnya': 'Previous step', 'Tahap berikutnya': 'Next step',
+      'Pilih tahap produksi': 'Choose production step', 'Mitra Kami': 'Our Partners',
+      'Kami percaya bahwa bahan-bahan alami dapat menjaga kesehatan dengan baik.': 'We believe that natural ingredients can keep you healthy.',
+      'Kami bekerja sama dengan petani lokal untuk memasok bahan baku kami secara baik, adil, dan sinambung.': 'We work with local farmers to supply our raw materials in a good, fair and sustainable way.',
+      'Laboratorium Kami': 'Our Laboratory',
+      'Kami menguji kualitas bahan baku produk di laboratorium yang memenuhi standar ISO 17025.': 'We test the quality of our raw materials in a laboratory that meets the ISO 17025 standard.',
+      'Kami memastikan bahan yang kami gunakan bebas dari pestisida dan cemaran lainnya sebelum diolah.': 'We make sure our ingredients are free of pesticides and other contaminants before processing.',
+      'Proses Ekstraksi': 'Extraction Process',
+      'Kami memanfaatkan daun, bunga, kulit kayu, akar, biji, dan buah dari tanaman obat menggunakan metode yang terstandarisasi.': 'We use leaves, flowers, bark, roots, seeds and fruits of medicinal plants with standardized methods.',
+      'Ekstrak ini dimanfaatkan dalam produk makanan, minuman, obat-obatan, nutraseutikal, kosmetik, dan pertanian.': 'These extracts are used in food, beverages, medicines, nutraceuticals, cosmetics and agriculture.',
+      'Proses Produksi': 'Production Process',
+      'Pabrik kami telah memenuhi sertifikasi ISO dan CPOB dengan kapasitas produksi sebesar 100 juta sachet produk per bulan.': 'Our factory is ISO and GMP certified with a production capacity of 100 million sachets per month.',
+      'Kendali Mutu Kami': 'Our Quality Control',
+      'Kami selalu memastikan bahwa produk yang kami hasilkan telah memenuhi standar mutu tertinggi.': 'We always make sure our products meet the highest quality standards.',
+      'Komitmen Kami': 'Our Commitment',
+      'Kami berkomitmen untuk membuat produk yang aman dan berkualitas. Semua produk kami telah memiliki izin edar dari BPOM dan sertifikasi halal MUI.': 'We are committed to making safe, high-quality products. All our products are registered with BPOM and certified halal by MUI.',
+      'Petani meninjau ladang kunyit': 'Farmers inspecting a turmeric field', 'Petugas laboratorium sedang memipet sampel': 'A lab worker pipetting a sample',
+      'Mesin ekstraksi di pusat produksi herbal': 'An extraction machine at a herbal production center',
+      'Tim peneliti bekerja di laboratorium produksi': 'A research team working in a production laboratory',
+      'Rimpang jahe segar hasil seleksi mutu': 'Fresh ginger rhizomes after quality selection', 'Jamu beras kencur dalam botol': 'Bottled beras kencur jamu',
+      // Investor
+      'Hubungan Investor': 'Investor Relations', 'Menciptakan Nilai bagi Pemegang Saham': 'Creating Value for Shareholders',
+      'Harga Saham': 'Share Price', '(turun)': '(down)', 'turun': 'down',
+      'Data contoh untuk latihan, bukan harga terkini.': 'Sample data for practice, not the current price.',
+      'Laporan Bulanan Registrasi Pemegang Efek': 'Monthly Report on Securities Holder Registration',
+      'Penyampaian Laporan Keuangan Interim yang Tidak Diaudit': 'Submission of Unaudited Interim Financial Statements',
+      'Update Investor': 'Investor Updates',
+      'Sido Muncul: Menjaga Kualitas Pertumbuhan dan Return di Tengah Normalisasi Ekonomi Global': 'Sido Muncul: Maintaining Quality Growth and Returns Amid Global Economic Normalization',
+      'Sido Muncul: Mempertahankan Pertumbuhan Berkelanjutan dan Efisiensi Operasional': 'Sido Muncul: Sustaining Growth and Operational Efficiency',
+      // Keberlanjutan
+      'Mengurangi dampak kegiatan usaha Perusahaan terhadap lingkungan': 'Reducing the environmental impact of the Company\'s business activities',
+      'Bisnis yang Inklusif': 'Inclusive Business',
+      'Mendukung keterlibatan petani dalam rantai pasok serta berkontribusi dalam pembangunan sosial ekonomi di sekitar kami': 'Supporting farmer involvement in the supply chain and contributing to socio-economic development around us',
+      'Kesejahteraan Pegawai': 'Employee Welfare', 'Menjunjung tinggi HAM dan meningkatkan kesejahteraan pegawai': 'Upholding human rights and improving employee welfare',
+      'Produk Berintegritas': 'Products with Integrity', 'Menyediakan produk berkualitas tinggi, aman, dan sehat': 'Providing high-quality, safe and healthy products',
+      'Pengadaan Berkelanjutan': 'Sustainable Procurement',
+      'Menjamin pengadaan yang berkelanjutan dan bertanggung jawab di seluruh rantai pasok': 'Ensuring sustainable and responsible procurement across the supply chain',
+      // Produk
+      'Produk Kami': 'Our Products', 'Produk sebelumnya': 'Previous product', 'Produk berikutnya': 'Next product', 'Pilih produk': 'Choose product',
+      'Tolak Angin adalah herbal terstandar untuk masuk angin yang diformulasikan tahun 1930. Bahan-bahannya antara lain jahe, daun mint, adas, kayu ules, daun cengkeh, dan madu.': 'Tolak Angin is a standardized herbal remedy for common colds, formulated in 1930. Its ingredients include ginger, mint leaves, fennel, kayu ules, clove leaves and honey.',
+      'Kuku Bima Ener-G! C1000 adalah minuman energi dengan kandungan Vitamin C 1000 mg, ginseng, royal jelly, dan Vitamin B kompleks yang baik untuk menambah stamina.': 'Kuku Bima Ener-G! C1000 is an energy drink with 1000 mg of Vitamin C, ginseng, royal jelly and Vitamin B complex to boost stamina.',
+      'Susu Jahe Sido Muncul memadukan susu gurih, gula aren, dan jahe emprit bakar geprek yang memberikan kehangatan serta membantu menjaga daya tahan tubuh.': 'Sido Muncul Ginger Milk combines savory milk, palm sugar and roasted crushed emprit ginger to bring warmth and support immunity.',
+      'Minuman dari biji kopi pilihan perpaduan robusta dan arabika, susu gurih, serta jahe emprit bakar geprek yang memberikan kehangatan sepanjang hari.': 'A drink made from selected robusta and arabica coffee beans, savory milk and roasted crushed emprit ginger that keeps you warm all day.',
+      'Kombinasi Vitamin C 1000 mg, Vitamin E, Vitamin B kompleks, dan madu — pilihan tepat untuk membantu meningkatkan daya tahan tubuh. Tersedia dalam rasa lemon dan jeruk manis.': 'A combination of 1000 mg Vitamin C, Vitamin E, Vitamin B complex and honey — the right choice to help boost immunity. Available in lemon and sweet orange flavors.',
+      'Ekstrak kunyit terstandar untuk memelihara kesehatan lambung, meringankan gangguan lambung, serta membantu meningkatkan imunitas tubuh. Dikemas dalam sediaan praktis (soft capsule).': 'Standardized turmeric extract to maintain stomach health, relieve stomach problems and help boost immunity. Packed in a practical soft capsule.',
+      'Susu Jahe Sido Muncul': 'Sido Muncul Ginger Milk', 'Kopi Jahe Sido Muncul': 'Sido Muncul Ginger Coffee',
+      'Ilustrasi kemasan Tolak Angin': 'Illustration of Tolak Angin packaging', 'Ilustrasi kemasan Kuku Bima Ener-G!': 'Illustration of Kuku Bima Ener-G! packaging',
+      'Ilustrasi kemasan Susu Jahe': 'Illustration of Ginger Milk packaging', 'Ilustrasi kemasan Kopi Jahe': 'Illustration of Ginger Coffee packaging',
+      'Ilustrasi kemasan Vitamin C 1000': 'Illustration of Vitamin C 1000 packaging', 'Ilustrasi kemasan Sari Kunyit': 'Illustration of Sari Kunyit packaging',
+      // Berita
+      'Berita Terbaru': 'Latest News',
+      'Membagikan Dividen Sebesar Rp 540 Milyar, SIDO Optimis Mengejar Kinerja Positif Hingga Akhir Tahun': 'Distributing Rp 540 Billion in Dividends, SIDO Is Optimistic About Positive Performance Through Year-End',
+      'Penandatanganan Perjanjian Kerjasama Tentang Penunjukan Sub Distributor ("Perjanjian") antara PT Muncul Mekar Anak Perusahaan PT Industri Jamu dan Farmasi Sido Muncul Tbk dengan PT Atri Distribusindo': 'Signing of a Cooperation Agreement on the Appointment of a Sub-Distributor ("Agreement") between PT Muncul Mekar, a Subsidiary of PT Industri Jamu dan Farmasi Sido Muncul Tbk, and PT Atri Distribusindo',
+      '15 Mei 2024': '15 May 2024', '27 Okt 2026': '27 Oct 2026',
+      // Footer
+      'Logo Sido Muncul': 'Sido Muncul logo', 'Logo 75 Tahun Sido Muncul': 'Sido Muncul 75th anniversary logo',
+      'Logo 75 Tahun Sido Muncul – kembali ke beranda': 'Sido Muncul 75th anniversary logo – back to home',
+      'Halaman latihan Final Project Web 1 – bukan situs resmi. Kredit foto (Wikimedia Commons)': 'Web 1 Final Project practice page – not the official site. Photo credits (Wikimedia Commons)',
+      'Foto produk dan foto asli Sido Muncul tidak digunakan. Semua foto berasal dari Wikimedia Commons dengan lisensi bebas:': 'Original Sido Muncul and product photos are not used. All photos are from Wikimedia Commons under free licenses:',
+      'Latar berita:': 'News background:',
+      // Popup himbauan
+      'Himbauan': 'Notice', 'Tutup himbauan': 'Close notice', 'Pesan himbauan': 'Notice messages', 'Pilih pesan himbauan': 'Choose notice message',
+      'WASPADA PENIPUAN': 'BEWARE OF FRAUD',
+      'Pemberitahuan Penipuan Lowongan Kerja dan Undian Berhadiah yang Mengatasnamakan Perusahaan': 'Notice of Job Vacancy and Prize Draw Fraud Using the Company\'s Name',
+      'Perusahaan tidak pernah mengadakan undian berhadiah dan tidak menyebarkan info lowongan kerja melalui media selain website dan akun resmi perusahaan.': 'The company never holds prize draws and does not share job vacancies through any media other than its official website and accounts.',
+      'Dalam proses rekrutmen tidak pernah meminta uang atau imbalan dalam bentuk apa pun. Penipuan adalah tindakan kriminal dan pelakunya dapat dipidana.': 'Our recruitment process never asks for money or payment of any kind. Fraud is a crime and offenders can be prosecuted.',
+      'Pemberitahuan Penipuan Undangan Pengadaan Bahan Baku': 'Notice of Fraudulent Raw Material Procurement Invitations',
+      'Surat undangan pengadaan atau pembelian bahan baku yang menggunakan kop surat perusahaan tanpa konfirmasi resmi adalah': 'Invitation letters for procurement or purchase of raw materials using the company letterhead without official confirmation are',
+      'surat palsu': 'fake letters', 'dan merupakan': 'and are', 'penipuan': 'fraud',
+      'Mohon para pemasok berhati-hati dan selalu melakukan konfirmasi melalui kontak resmi perusahaan.': 'Suppliers are advised to be careful and always confirm through the company\'s official contacts.'
+    };
+    // Pola teks yang mengandung angka
+    const EN_PATTERNS = [
+      [/^(\d+) dari (\d+)$/, '$1 of $2'],
+      [/^Tampilkan slide (\d+)$/, 'Show slide $1'],
+      [/^Produksi (\d+):$/, 'Production $1:']
+    ];
+    const ATTRS = ['aria-label', 'alt', 'title'];
+    const asli = new WeakMap();   // menyimpan teks Indonesia asli tiap node
+    const asliAttr = new WeakMap();
+
+    function keEnglish(teks) {
+      const kunci = teks.trim().replace(/\s+/g, ' ');
+      if (!kunci) return null;
+      if (EN[kunci]) return EN[kunci];
+      for (const [pola, ganti] of EN_PATTERNS) if (pola.test(kunci)) return kunci.replace(pola, ganti);
+      return null;
+    }
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.title = lang === 'en' ? 'Sido Muncul – Home' : 'Sido Muncul – Beranda';
+
+      // 1) teks di dalam elemen
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: n => n.parentElement.closest('script') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+      });
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        if (!asli.has(n)) {
+          const en = keEnglish(n.nodeValue);
+          if (!en) continue;
+          const spasi = n.nodeValue.match(/^\s*/)[0], akhir = n.nodeValue.match(/\s*$/)[0];
+          asli.set(n, { id: n.nodeValue, en: spasi + en + akhir });
+        }
+        n.nodeValue = asli.get(n)[lang];
+      }
+
+      // 2) atribut aria-label, alt, dan title
+      document.querySelectorAll(ATTRS.map(a => `[${a}]`).join(',')).forEach(el => {
+        if (el.matches('[data-lang]')) return;
+        if (!asliAttr.has(el)) asliAttr.set(el, {});
+        const simpan = asliAttr.get(el);
+        ATTRS.forEach(a => {
+          if (!el.hasAttribute(a)) return;
+          if (!(a in simpan)) simpan[a] = el.getAttribute(a);
+          const en = keEnglish(simpan[a]);
+          if (en) el.setAttribute(a, lang === 'en' ? en : simpan[a]);
+        });
+      });
+
+      // 3) tampilan tombol ID/EN
+      document.querySelectorAll('[data-lang]').forEach(btn => {
+        const aktif = btn.dataset.lang === lang;
+        btn.setAttribute('aria-pressed', String(aktif));
+        btn.classList.toggle('bg-[#82401a]', aktif);
+        btn.classList.toggle('text-white', aktif);
+        btn.classList.toggle('hover:bg-[#4f240f]', aktif);
+        btn.classList.toggle('bg-white', !aktif);
+        btn.classList.toggle('text-[#82401a]', !aktif);
+        btn.classList.toggle('hover:bg-[#f6f4f0]', !aktif);
+      });
+
+      try { localStorage.setItem('bahasa', lang); } catch (e) { /* penyimpanan tidak tersedia */ }
+    }
+
+    document.querySelectorAll('[data-lang]').forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
+    let bahasaAwal = 'id';
+    try { bahasaAwal = localStorage.getItem('bahasa') || 'id'; } catch (e) { /* abaikan */ }
+    if (bahasaAwal === 'en') setLang('en');
+  </script>
 </body>
 </html>
